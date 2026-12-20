@@ -496,19 +496,22 @@
             <div><h2 style="margin:0 0 4px;">Withdraw Funds</h2><p class="menu-sub" style="margin:0;">Choose your payout method and submit a request.</p></div>
             <div class="balance-banner"><div class="section-eyebrow">AVAILABLE BALANCE</div><div class="amt" id="withdrawBalanceAmt">₹0.00</div><div class="menu-sub">Funds will be deducted immediately upon request.</div></div>
             <div class="alert-danger" id="withdrawAlert"><span>⚠️</span><span>Insufficient balance. Please earn some balance before requesting a withdrawal.</span></div>
-            <div class="method-tabs"><button type="button" class="method-btn is-active" data-method="bank">🏦 Bank Transfer</button><button type="button" class="method-btn" data-method="upi">📱 UPI</button></div>
-            <form class="menu-card" id="bankWithdrawForm">
+            <div class="method-tabs" role="tablist" aria-label="Withdrawal method">
+              <button type="button" class="method-btn is-active" data-method="bank" aria-selected="true">🏦 Bank Transfer</button>
+              <button type="button" class="method-btn" data-method="upi" aria-selected="false">📱 UPI</button>
+            </div>
+            <form class="menu-card" id="bankWithdrawForm" novalidate>
               <div class="section-eyebrow" style="margin-bottom:8px;">BANK TRANSFER DETAILS</div>
-              <div class="field"><label for="bankHolder">Account Holder Name</label><div class="input-group"><input id="bankHolder" type="text" placeholder="e.g., Rajesh Sharma" /></div></div>
-              <div class="field"><label for="bankName">Bank Name</label><div class="input-group"><input id="bankName" type="text" placeholder="e.g., State Bank of India" /></div></div>
-              <div class="field"><label for="bankAccount">Account Number</label><div class="input-group"><input id="bankAccount" type="text" inputmode="numeric" placeholder="Enter your account number" /></div></div>
-              <div class="field"><label for="bankIfsc">IFSC Code</label><div class="input-group"><input id="bankIfsc" type="text" placeholder="E.G., SBIN0001234" /></div></div>
-              <div class="field"><label for="bankAmount">Withdrawal Amount (₹)</label><div class="input-group"><input id="bankAmount" type="number" min="1" step="0.01" placeholder="Enter amount" /></div><div class="hint-line" id="bankMaxHint">💡 Max available: ₹0.00</div></div>
+              <div class="field"><label for="bankHolder">Account Holder Name</label><div class="input-group"><input id="bankHolder" type="text" placeholder="e.g., Rajesh Sharma" required /></div></div>
+              <div class="field"><label for="bankName">Bank Name</label><div class="input-group"><input id="bankName" type="text" placeholder="e.g., State Bank of India" required /></div></div>
+              <div class="field"><label for="bankAccount">Account Number</label><div class="input-group"><input id="bankAccount" type="text" inputmode="numeric" placeholder="Enter your account number" required /></div></div>
+              <div class="field"><label for="bankIfsc">IFSC Code</label><div class="input-group"><input id="bankIfsc" type="text" placeholder="E.G., SBIN0001234" required /></div></div>
+              <div class="field"><label for="bankAmount">Withdrawal Amount (₹)</label><div class="input-group"><input id="bankAmount" type="number" min="1" step="0.01" placeholder="Enter amount" required /></div><div class="hint-line" id="bankMaxHint">💡 Max available: ₹0.00</div></div>
               <button type="submit" class="submit-btn">🏦 Submit Bank Withdrawal</button>
               <p class="status" id="withdrawStatus" role="alert"></p>
               <div class="info-box"><span>ℹ️</span><span>Bank transfers are usually processed within 4–5 minutes.</span></div>
             </form>
-            <form class="menu-card" id="upiWithdrawForm" hidden>
+            <form class="menu-card" id="upiWithdrawForm" hidden novalidate>
               <div class="section-eyebrow" style="margin-bottom:8px;">UPI WITHDRAWAL DETAILS</div>
               <div class="field"><label for="upiId">UPI ID</label><div class="input-group"><input id="upiId" type="text" placeholder="e.g., yourname@upi" /></div><div class="hint-line">💡 Use your correct UPI ID – payouts are sent here instantly.</div></div>
               <div class="field"><label for="upiAmount">Withdrawal Amount (₹)</label><div class="input-group"><input id="upiAmount" type="number" min="1" step="0.01" placeholder="Enter amount" /></div><div class="hint-line" id="upiMaxHint">💡 Max available: ₹0.00</div></div>
@@ -780,6 +783,27 @@
         htmlEl.dataset.theme = next; localStorage.setItem(STORAGE_KEYS.THEME, next);
         const isLight = next === "light";
         document.querySelectorAll(".js-theme-toggle").forEach((t) => { t.textContent = isLight ? "☀️" : "🌙"; t.setAttribute("aria-pressed", String(isLight)); });
+      }
+
+      function setWithdrawMethod(method) {
+        const isBank = method !== "upi";
+        const bankForm = document.getElementById("bankWithdrawForm");
+        const upiForm = document.getElementById("upiWithdrawForm");
+
+        document.querySelectorAll(".method-btn").forEach((btn) => {
+          const active = btn.dataset.method === (isBank ? "bank" : "upi");
+          btn.classList.toggle("is-active", active);
+          btn.setAttribute("aria-selected", String(active));
+        });
+
+        bankForm.hidden = !isBank;
+        upiForm.hidden = isBank;
+
+        bankForm.querySelectorAll("input").forEach((input) => { input.required = isBank; });
+        upiForm.querySelectorAll("input").forEach((input) => { input.required = !isBank; });
+
+        document.getElementById("withdrawStatus").textContent = "";
+        document.getElementById("upiStatus").textContent = "";
       }
 
       function tgConfigured() {
@@ -1144,6 +1168,7 @@
         document.getElementById("profileUsername").textContent = user.username;
         document.getElementById("profilePhoneText").textContent = "······" + mobile.slice(-4);
         syncWalletUI(); authView.classList.remove("is-active"); dashboardView.classList.add("is-active");
+        setWithdrawMethod("bank");
         renderOrderHistory(); renderWithdrawalHistory(); switchTab("tabHome"); setPriceTier(activePriceTier);
       }
 
@@ -1221,7 +1246,7 @@
         document.querySelectorAll(".dash-tab").forEach((tab) => tab.classList.toggle("is-active", tab.id === tabId));
         if (tabId === "tabHome") renderOrders(false);
         if (tabId === "pageHistory") renderWithdrawalHistory();
-        if (tabId === "pageWithdraw") syncWalletUI();
+        if (tabId === "pageWithdraw") { syncWalletUI(); setWithdrawMethod("bank"); }
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
 
@@ -1269,12 +1294,7 @@
       });
 
       document.querySelectorAll(".method-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const isBank = btn.dataset.method === "bank";
-          document.querySelectorAll(".method-btn").forEach((b) => b.classList.toggle("is-active", b === btn));
-          document.getElementById("bankWithdrawForm").hidden = !isBank;
-          document.getElementById("upiWithdrawForm").hidden = isBank;
-        });
+        btn.addEventListener("click", () => setWithdrawMethod(btn.dataset.method));
       });
 
       document.getElementById("bankWithdrawForm").addEventListener("submit", async (e) => {
@@ -1595,6 +1615,7 @@
         setTimeout(() => appendSupportMsg("Thanks! Hamari team jald hi aapse contact karegi.", false), 600);
       });
 
+      setWithdrawMethod("bank");
       applyTheme(localStorage.getItem(STORAGE_KEYS.THEME) || "dark");
       startTelegramPolling();
       const savedSession = getSession();
