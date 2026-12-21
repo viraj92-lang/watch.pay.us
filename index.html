@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WATCHPAY</title>
+  <title>SUPER PAY</title>
   <style>
     :root {
       --bg-top: #071310;
@@ -181,7 +181,6 @@
       opacity: 1; transform: translate3d(0, 0, 0); max-height: 160px; overflow: hidden; will-change: transform, opacity;
       transition: border-color 0.25s ease, box-shadow 0.25s ease;
     }
-    .order-card.is-sold-line { border: 1.5px solid #ef4444; box-shadow: 0 0 14px rgba(239, 68, 68, 0.28); }
     .order-card.is-wiggle { animation: cardGentleWiggle 3.4s ease-in-out infinite; animation-delay: var(--wiggle-delay, 0s); }
     @keyframes cardGentleWiggle {
       0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
@@ -189,21 +188,12 @@
       50% { transform: translate3d(1.8px, 0.5px, 0) rotate(0.32deg); }
       75% { transform: translate3d(-1px, 0.6px, 0) rotate(-0.18deg); }
     }
-    .order-card.is-slide-in { animation: orderSlideIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) both, cardGentleWiggle 3.4s ease-in-out 0.7s infinite; }
-    @keyframes orderSlideIn { 0% { opacity: 0; transform: translate3d(105%, 0, 0); border-color: #ef4444; } 100% { opacity: 1; transform: translate3d(0, 0, 0); border-color: var(--card-border); } }
-    .order-card.is-slide-out { border: 1.5px solid #ef4444; box-shadow: 0 0 14px rgba(239, 68, 68, 0.35); animation: orderSlideOut 0.6s cubic-bezier(0.4, 0, 0.9, 0.3) forwards; pointer-events: none; }
-    @keyframes orderSlideOut {
-      0% { opacity: 1; transform: translate3d(0, 0, 0); max-height: 160px; padding-top: 18px; padding-bottom: 18px; }
-      70% { opacity: 0; transform: translate3d(-108%, 0, 0); }
-      100% { opacity: 0; transform: translate3d(-108%, 0, 0); max-height: 0; padding-top: 0; padding-bottom: 0; margin-top: -12px; border-color: transparent; }
-    }
     .order-card:hover { animation-play-state: paused; border-color: rgba(34, 197, 122, 0.45); box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25); }
     .order-amount { font-size: 24px; font-weight: 800; margin: 0 0 6px; }
     .bonus-pill { display: inline-block; padding: 4px 10px; border-radius: 999px; background: var(--banner-bg); border: 1px solid var(--banner-border); color: var(--accent); font-size: 12px; font-weight: 700; margin-bottom: 10px; }
     .order-source { font-size: 12.5px; color: var(--muted); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .source-tag { padding: 3px 10px; border-radius: 999px; background: var(--tag-bg); border: 1px solid var(--tag-border); color: var(--tag-text); font-weight: 700; font-size: 11px; }
     .pay-btn { flex: 0 0 auto; min-width: 118px; padding: 12px 16px; border: 0; border-radius: 12px; background: linear-gradient(180deg, #2fd488, var(--accent)); color: #052013; font-weight: 800; font-size: 13px; cursor: pointer; box-shadow: 0 8px 20px var(--accent-glow); }
-    .pay-btn.is-sold { background: var(--sold-bg); color: var(--sold-text); border: 1px solid var(--sold-border); box-shadow: none; cursor: default; }
     .guide-card { padding: 18px 16px; border-radius: 18px; background: var(--surface-bg); border: 1px solid var(--card-border); }
     .guide-title { margin: 0 0 14px; font-size: 17px; font-weight: 800; display: flex; align-items: center; gap: 8px; border-left: 3px solid var(--accent); padding-left: 10px; }
     .guide-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; font-size: 14px; line-height: 1.45; }
@@ -228,7 +218,6 @@
     .history-meta { font-size: 12.5px; color: var(--muted); }
     .task-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12.5px; color: var(--muted); }
     .task-id { color: var(--text); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; background: var(--surface-2); padding: 4px 8px; border-radius: 6px; border: 1px solid var(--card-border); }
-    .copy-btn { border: 1px solid var(--card-border); background: var(--surface-2); color: var(--text); padding: 4px 10px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; }
 
     .profile-hero { padding: 28px 18px 22px; border-radius: 20px; text-align: center; background: linear-gradient(180deg, rgba(16, 46, 36, 0.72), var(--surface-bg)); border: 1px solid var(--card-border); }
     html[data-theme="light"] .profile-hero { background: linear-gradient(180deg, rgba(22, 163, 99, 0.14), var(--surface-bg)); }
@@ -242,10 +231,7 @@
     .stat-val { font-size: 22px; font-weight: 800; color: var(--accent); margin-bottom: 4px; }
     .stat-lbl { font-size: 11.5px; letter-spacing: 0.08em; color: var(--muted); font-weight: 700; }
     .menu-card { padding: 14px 16px; border-radius: 18px; background: var(--surface-bg); border: 1px solid var(--card-border); display: grid; gap: 6px; }
-    .withdraw-form[hidden],
-    .withdraw-form.is-hidden,
-    .menu-card[hidden],
-    form[hidden] { display: none !important; }
+    .withdraw-form[hidden], .withdraw-form.is-hidden, form[hidden] { display: none !important; }
     .menu-row { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 6px; border: 0; border-radius: 12px; background: transparent; color: var(--text); text-align: left; cursor: pointer; font: inherit; }
     .menu-row:hover { background: var(--surface-2); }
     .menu-left { display: flex; align-items: center; gap: 12px; }
@@ -277,7 +263,6 @@
     .pay-upi-val { font-size: 15px; font-weight: 700; color: #0f172a; word-break: break-all; }
     .pay-copy-btn { border: 0; border-radius: 8px; background: #3d5afe; color: #fff; padding: 7px 16px; font-size: 13px; font-weight: 700; cursor: pointer; }
     .pay-sub-note { text-align: center; font-size: 13.5px; font-weight: 600; color: #334155; margin: 0; }
-    .pay-qr-title { text-align: center; font-size: 13.5px; color: #334155; margin: 0; }
     .pay-qr-wrap { display: grid; place-items: center; padding: 2px 0; }
     .pay-qr-img { width: 204px; height: 204px; object-fit: contain; border: 1px solid #e2e8f0; border-radius: 14px; padding: 6px; background: #fff; user-select: none; -webkit-user-drag: none; pointer-events: none; }
     .pay-methods-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 11px 12px; display: grid; gap: 8px; }
@@ -305,10 +290,7 @@
       cursor: pointer; font-size: 13.5px; font-weight: 700; color: #1e40af;
     }
     .pay-upload-box input[type="file"] { display: none; }
-    .pay-upload-preview {
-      max-height: 110px; border-radius: 8px; border: 1px solid #cbd5e1; object-fit: contain;
-      justify-self: center; display: none;
-    }
+    .pay-upload-preview { max-height: 110px; border-radius: 8px; border: 1px solid #cbd5e1; object-fit: contain; justify-self: center; display: none; }
     .pay-upload-preview.is-visible { display: block; }
     .pay-submit-btn { width: 100%; height: 48px; border: 0; border-radius: 10px; background: #3d5afe; color: #ffffff; font-size: 15px; font-weight: 700; cursor: pointer; }
     .pay-status { text-align: center; font-size: 13px; color: #dc2626; min-height: 18px; margin: 0; }
@@ -322,9 +304,6 @@
     .support-header { background: #00a8ff; color: #ffffff; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .support-header-left { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; }
     .support-icon-btn { width: 34px; height: 34px; border: 0; border-radius: 10px; background: rgba(255, 255, 255, 0.16); color: #fff; font-size: 18px; cursor: pointer; }
-    .support-menu-popover { position: absolute; top: 56px; right: 54px; z-index: 20; width: 240px; background: #ffffff; color: #0f172a; border-radius: 14px; padding: 6px; box-shadow: 0 18px 40px rgba(15, 23, 42, 0.25); border: 1px solid rgba(15, 23, 42, 0.08); display: grid; gap: 2px; }
-    .support-menu-item { width: 100%; border: 0; background: transparent; color: #0f172a; padding: 11px 12px; border-radius: 10px; text-align: left; font-size: 14px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 10px; }
-    .support-menu-item:hover { background: #f1f5f9; }
     .support-home { background: linear-gradient(180deg, #00a8ff 0%, #00a8ff 54%, #ffffff 54%, #ffffff 100%); padding: 18px 18px 12px; display: grid; align-content: start; gap: 16px; overflow-y: auto; }
     .support-home h2 { margin: 8px 0 6px; color: #fff; font-size: 30px; }
     .support-home p { margin: 0; color: rgba(255, 255, 255, 0.95); font-size: 15px; line-height: 1.45; }
@@ -337,16 +316,12 @@
     .chat-messages { padding: 16px; overflow-y: auto; display: grid; gap: 12px; align-content: start; }
     .chat-row { display: flex; align-items: flex-end; gap: 8px; }
     .chat-row.is-user { justify-content: flex-end; }
-    .agent-avatar { width: 38px; height: 38px; border-radius: 999px; background: #e2e8f0; display: grid; place-items: center; font-size: 20px; flex: 0 0 38px; }
     .chat-bubble { max-width: 78%; padding: 12px 15px; border-radius: 16px; font-size: 15px; line-height: 1.4; background: #16a34a; color: #ffffff; word-break: break-word; }
     .chat-row.is-user .chat-bubble { background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc; }
-    .chat-time { font-size: 12px; color: #64748b; margin-top: 4px; }
     .chat-composer-wrap { border-top: 1px solid #e2e8f0; background: #fff; }
     .chat-composer { display: flex; align-items: center; gap: 6px; padding: 8px 12px; }
     .chat-composer input { flex: 1; border: 0; outline: none; font-size: 15px; color: #0f172a; background: transparent; padding: 8px 4px; }
     .chat-tool-btn { border: 0; background: transparent; color: #334155; font-size: 19px; cursor: pointer; padding: 6px; }
-    .emoji-bar { display: flex; gap: 8px; padding: 6px 12px 10px; border-top: 1px solid #f1f5f9; flex-wrap: wrap; }
-    .emoji-bar button { border: 0; background: #f1f5f9; border-radius: 8px; padding: 4px 8px; font-size: 16px; cursor: pointer; }
     .support-footer-bar { background: #ffffff; border-top: 1px solid #e2e8f0; display: grid; grid-template-columns: 1fr 1fr; padding: 8px 0 4px; }
     .support-tab-btn { border: 0; background: transparent; color: #334155; font-size: 20px; cursor: pointer; padding: 4px; }
     .support-tab-btn.is-active { color: #00a8ff; }
@@ -363,7 +338,7 @@
     <div class="auth-shell">
       <main class="auth-card">
         <button type="button" class="theme-toggle js-theme-toggle" aria-label="Toggle color theme" aria-pressed="false">🌙</button>
-        <h1 class="brand">WATCH<span>PAY</span></h1>
+        <h1 class="brand">SUPER <span>PAY</span></h1>
         <section class="page is-active" id="loginPage" aria-label="Login">
           <p class="subtitle">Login with your registered account</p>
           <form id="loginForm" novalidate>
@@ -414,7 +389,7 @@
   <div class="app-view" id="dashboardView">
     <div class="dash-shell">
       <header class="topbar">
-        <div class="top-brand"><span class="dot"></span><span>WATCHPAY</span></div>
+        <div class="top-brand"><span class="dot"></span><span>SUPER PAY</span></div>
         <div class="top-actions">
           <div class="balance-pill" id="walletBalance">₹0.00</div>
           <button type="button" class="theme-toggle js-theme-toggle" aria-label="Toggle color theme" aria-pressed="false">🌙</button>
@@ -459,8 +434,8 @@
                 <li><span class="step-badge">1</span><span>Go to the Home page.</span></li>
                 <li><span class="step-badge">2</span><span>Check the available orders.</span></li>
                 <li><span class="step-badge">3</span><span>Click Pay Order on your preferred order.</span></li>
-                <li><span class="step-badge">4</span><span>Scan QR / copy UPI ID, pay, submit UTR / Ref No, and upload screenshot.</span></li>
-                <li><span class="step-badge">5</span><span>Once verified, the order amount + your commission will be credited to your WatchPay account.</span></li>
+                <li><span class="step-badge">4</span><span>Pay via UPI/QR, submit your UTR / Ref No, and upload screenshot.</span></li>
+                <li><span class="step-badge">5</span><span>Once verified, the order amount + your commission will be credited to your SUPER PAY account.</span></li>
               </ol>
               <p class="guide-footer">The more orders you complete, the more you earn! 🚀💰</p>
             </section>
@@ -475,7 +450,7 @@
               <button type="button" class="seg-btn" data-order-status="failed">❌ Failed</button>
               <button type="button" class="seg-btn" data-order-status="withdraw">💸 Withdraw</button>
             </div>
-            <div class="section-eyebrow" id="ordersSectionTitle">SUCCESS ORDERS</div>
+            <div class="section-eyebrow" id="ordersSectionTitle">APPROVED ORDERS</div>
             <div id="ordersHistoryContainer"></div>
           </div>
         </section>
@@ -601,7 +576,6 @@
           <button type="button" class="pay-copy-btn" id="payCopyUpiBtn">Copy</button>
         </div>
         <p class="pay-sub-note">Scan QR or copy UPI ID to pay, then fill UTR below</p>
-        <p class="pay-qr-title">Use Mobile Scan QR To Pay</p>
         <div class="pay-qr-wrap">
           <img id="payQrImage" class="pay-qr-img" src="" alt="Payment QR Code" draggable="false" />
         </div>
@@ -655,16 +629,9 @@
           <span id="supportHeaderTitle">Customer Support</span>
         </div>
         <div style="display:flex;gap:8px;">
-          <button type="button" class="support-icon-btn" id="supportMenuBtn" hidden aria-label="Menu">☰</button>
           <button type="button" class="support-icon-btn" id="supportCloseBtn" aria-label="Close">✕</button>
         </div>
       </header>
-      <div class="support-menu-popover" id="supportMenuPopover" hidden>
-        <button type="button" class="support-menu-item" id="supportChangeNameBtn">✏️ Change Name</button>
-        <button type="button" class="support-menu-item" id="supportTranscriptBtn">✉️ Email transcript</button>
-        <button type="button" class="support-menu-item" id="supportSoundBtn">🔊 Sound On</button>
-        <button type="button" class="support-menu-item" id="supportResetChatBtn">🔄 Clear Chat</button>
-      </div>
       <div class="support-home" id="supportHomeScreen">
         <div>
           <h2>Hi there 👋</h2>
@@ -686,14 +653,9 @@
       <div class="support-chat" id="supportChatScreen" hidden>
         <div class="chat-messages" id="supportMessages"></div>
         <div class="chat-composer-wrap">
-          <div class="emoji-bar" id="supportEmojiBar" hidden>
-            <button type="button">😊</button><button type="button">👍</button><button type="button">🙏</button><button type="button">💸</button><button type="button">⏱️</button>
-          </div>
           <form class="chat-composer" id="supportChatForm">
             <input type="text" id="supportChatInput" placeholder="Type here and press enter.." autocomplete="off" />
-            <button type="button" class="chat-tool-btn" id="supportThumbBtn" title="Thumbs up">👍</button>
-            <button type="button" class="chat-tool-btn" id="supportAttachBtn" title="Attach note">📎</button>
-            <button type="button" class="chat-tool-btn" id="supportEmojiBtn" title="Emoji">☺️</button>
+            <button type="submit" class="chat-tool-btn" title="Send">➤</button>
           </form>
         </div>
       </div>
@@ -711,10 +673,9 @@
       const TELEGRAM_CHAT_ID   = "9267498989";
 
       const STORAGE_KEYS = {
-        USERS: "watchpay_users_v1",
-        SESSION: "watchpay_session_v1",
-        THEME: "watchpay_theme_v1",
-        TG_OFFSET: "watchpay_tg_offset",
+        USERS: "superpay_users_v1",
+        SESSION: "superpay_session_v1",
+        THEME: "superpay_theme_v1",
       };
 
       const MERCHANT_UPI_ID = "ravi9956@fam";
@@ -741,9 +702,9 @@
       };
 
       const FAQ_ITEMS = [
-        { q: "How do I claim an order?", a: "Home tab me Low (₹100–₹500) ya High (₹550–₹1,000) order choose karein, PAY ORDER dabaye, QR scan karein, aur UTR + Screenshot submit karein." },
+        { q: "How do I claim an order?", a: "Home tab me Low (₹100–₹500) ya High (₹550–₹1,000) order choose karein, PAY ORDER dabaye, aur UTR + Screenshot submit karein." },
         { q: "How long do withdrawals take?", a: "UPI withdrawals usually 2–4 minutes aur Bank transfers 4–5 minutes me process hote hain." },
-        { q: "Can I cancel a pending order?", a: "Pending orders me aap Pay Again ya Cancel kar sakte hain." },
+        { q: "Can I cancel a pending order?", a: "Pending orders admin dwara verify hote hain. Cancel nahi kar sakte." },
         { q: "How do I change my password?", a: "Profile → Account Settings → Change Password me apna current aur new password dalein." },
       ];
 
@@ -776,9 +737,7 @@
           const raw = localStorage.getItem(STORAGE_KEYS.USERS);
           const p = raw ? JSON.parse(raw) : {};
           return p && typeof p === "object" ? p : {};
-        } catch (_) {
-          return {};
-        }
+        } catch (_) { return {}; }
       }
       function saveUsers(users) {
         try { localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(users)); } catch (_) {}
@@ -885,7 +844,7 @@
         activePaymentOrder = {
           id: genId("ORD"),
           amount: Number(amount),
-          provider: provider || "WATCHPAY",
+          provider: provider || "SUPER PAY",
           commission: Number((Number(amount) * 0.05).toFixed(2)),
         };
         document.getElementById("payAmountValue").textContent = formatINR(activePaymentOrder.amount);
@@ -975,7 +934,6 @@
         upiForm.classList.toggle("is-hidden", isBank);
       }
 
-      // Theme & Auth listeners
       applyTheme(localStorage.getItem(STORAGE_KEYS.THEME) || "dark");
       document.querySelectorAll(".js-theme-toggle").forEach((btn) => {
         btn.addEventListener("click", () => applyTheme(htmlEl.dataset.theme === "light" ? "dark" : "light"));
@@ -1031,7 +989,6 @@
         }
       });
 
-      // Dashboard navigation
       document.querySelectorAll(".nav-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
           const targetTab = btn.dataset.tab;
@@ -1100,15 +1057,15 @@
         st.textContent = "UPI ID copied: " + MERCHANT_UPI_ID;
       });
 
-      // Direct user-click app redirect for Paytm / PhonePe / Google Pay
+      // Fixed direct user-click app redirect (Paytm, PhonePe, Google Pay)
       document.getElementById("payLaunchAppBtn")?.addEventListener("click", () => {
         const selected = document.querySelector('input[name="payMethod"]:checked')?.value || "Paytm";
         const amtText = document.getElementById("payAmountValue")?.textContent || "0";
         const amount = Number(amtText.replace(/[^0-9.]/g, "")) || 0;
 
         const pa = encodeURIComponent(MERCHANT_UPI_ID);
-        const pn = encodeURIComponent("WATCHPAY");
-        const tn = encodeURIComponent("WATCHPAY Order");
+        const pn = encodeURIComponent("SUPER PAY");
+        const tn = encodeURIComponent("SUPER PAY Order");
         const baseParams = `pa=${pa}&pn=${pn}&am=${amount}&cu=INR&tn=${tn}`;
 
         let intentUrl = `upi://pay?${baseParams}`;
@@ -1117,7 +1074,7 @@
         } else if (selected === "PhonePe") {
           intentUrl = `intent://pay?${baseParams}#Intent;scheme=upi;package=com.phonepe.app;end`;
         } else if (selected === "Google Pay") {
-          intentUrl = `intent://pay?${baseParams}#Intent;scheme=upi;package=com.google.android.apps.nbu.p2p.app;end`;
+          intentUrl = `intent://pay?${baseParams}#Intent;scheme=upi;package=com.google.android.apps.nbu.paisa.user;end`;
         }
 
         window.location.href = intentUrl;
@@ -1162,7 +1119,7 @@
 
         if (TELEGRAM_BOT_TOKEN && TELEGRAM_CHAT_ID) {
           try {
-            const msg = `<b>WATCHPAY Order</b>\nID: <code>${activePaymentOrder.id}</code>\nAmt: ₹${activePaymentOrder.amount}\nUTR: <code>${utr}</code>`;
+            const msg = `<b>SUPER PAY Order</b>\nID: <code>${activePaymentOrder.id}</code>\nAmt: ₹${activePaymentOrder.amount}\nUTR: <code>${utr}</code>`;
             await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
               method: "POST",
               headers: { "Content-Type": "application/json" },
