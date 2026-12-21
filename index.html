@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WATCHPAY</title>
+  <title>SUPER</title>
   <style>
     :root {
       --bg-top: #071310;
@@ -171,9 +171,19 @@
     .sort-bar { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; border-radius: 14px; background: var(--surface-bg); border: 1px solid var(--card-border); border-top: 2px solid var(--accent); }
     .sort-label, .section-eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: var(--muted); border-left: 3px solid var(--accent); padding-left: 8px; text-transform: uppercase; }
     .sort-btn { border: 1px solid var(--card-border); background: var(--surface-2); color: var(--text); padding: 8px 12px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer; }
-    .live-banner { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px; border-radius: 18px; background: var(--surface-bg); border: 1px solid var(--card-border); }
+    .live-banner {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 16px; border-radius: 18px;
+      background: linear-gradient(90deg, rgba(16, 23, 24, 0.96) 0%, rgba(16, 56, 42, 0.55) 100%);
+      border: 1px solid var(--card-border);
+    }
+    html[data-theme="light"] .live-banner {
+      background: linear-gradient(90deg, #ffffff 0%, rgba(22, 163, 99, 0.14) 100%);
+    }
     .live-banner h2 { margin: 0 0 6px; font-size: 18px; }
     .live-banner p { margin: 0; color: var(--muted); font-size: 12.5px; line-height: 1.45; }
+    .live-sub-row { display: flex; align-items: center; gap: 10px; }
+    .live-dot { width: 10px; height: 10px; border-radius: 999px; background: var(--accent); box-shadow: 0 0 10px var(--accent-glow); flex: 0 0 10px; }
     .orders-list { display: grid; gap: 12px; overflow: hidden; padding: 4px 2px; }
     .order-card {
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
@@ -356,7 +366,7 @@
     <div class="auth-shell">
       <main class="auth-card">
         <button type="button" class="theme-toggle js-theme-toggle" aria-label="Toggle color theme" aria-pressed="false">🌙</button>
-        <h1 class="brand">WATCH<span>PAY</span></h1>
+        <h1 class="brand">SU<span>PER</span></h1>
         <section class="page is-active" id="loginPage" aria-label="Login">
           <p class="subtitle">Login with your registered account</p>
           <form id="loginForm" novalidate>
@@ -407,7 +417,7 @@
   <div class="app-view" id="dashboardView">
     <div class="dash-shell">
       <header class="topbar">
-        <div class="top-brand"><span class="dot"></span><span>WATCHPAY</span></div>
+        <div class="top-brand"><span class="dot"></span><span>SUPER</span></div>
         <div class="top-actions">
           <div class="balance-pill" id="walletBalance">₹0.00</div>
           <button type="button" class="theme-toggle js-theme-toggle" aria-label="Toggle color theme" aria-pressed="false">🌙</button>
@@ -440,8 +450,11 @@
             </div>
             <div class="live-banner">
               <div>
-                <h2>🔥 Live Orders (18 Slots)</h2>
-                <p id="tierBannerSub">₹100–₹1,000 orders (₹50 steps) • Claim fast before they sell out</p>
+                <h2>🔥 Live Orders</h2>
+                <div class="live-sub-row">
+                  <span class="live-dot" aria-hidden="true"></span>
+                  <p id="tierBannerSub">Instant Add Amount + Bonus • Payouts from 1Win, Stake, Parimatch, 4Rabet, 1xBet, MelBet, Betway, Dafabet, BC.Game, Mostbet</p>
+                </div>
               </div>
               <span style="font-size:28px;">⚡</span>
             </div>
@@ -453,7 +466,7 @@
                 <li><span class="step-badge">2</span><span>Check the available orders.</span></li>
                 <li><span class="step-badge">3</span><span>Click Pay Order on your preferred order.</span></li>
                 <li><span class="step-badge">4</span><span>Scan QR / copy UPI ID, pay, submit UTR / Ref No, and upload screenshot.</span></li>
-                <li><span class="step-badge">5</span><span>Once verified, the order amount + your commission will be credited to your WatchPay account.</span></li>
+                <li><span class="step-badge">5</span><span>Once verified, the order amount + your commission will be credited to your SUPER account.</span></li>
               </ol>
               <p class="guide-footer">The more orders you complete, the more you earn! 🚀💰</p>
             </section>
@@ -468,7 +481,7 @@
               <button type="button" class="seg-btn" data-order-status="failed">❌ Failed</button>
               <button type="button" class="seg-btn" data-order-status="withdraw">💸 Withdraw</button>
             </div>
-            <div class="section-eyebrow" id="ordersSectionTitle">APPROVED ORDERS</div>
+            <div class="section-eyebrow" id="ordersSectionTitle">SUCCESS ORDERS</div>
             <div id="ordersHistoryContainer"></div>
           </div>
         </section>
@@ -573,7 +586,7 @@
     </div>
   </div>
 
-  <!-- PAYMENT MODAL (QR Scan + Manual Copy, no auto-redirect, no Save button, no link on QR) -->
+  <!-- PAYMENT MODAL -->
   <div class="payment-modal" id="paymentModal" hidden role="dialog" aria-modal="true" aria-label="Payment">
     <div class="pay-sheet">
       <header class="pay-header">
@@ -703,10 +716,10 @@
       const TELEGRAM_CHAT_ID   = "9267498989";
 
       const STORAGE_KEYS = {
-        USERS: "watchpay_users_v1",
-        SESSION: "watchpay_session_v1",
-        THEME: "watchpay_theme_v1",
-        TG_OFFSET: "watchpay_tg_offset",
+        USERS: "superpay_users_v1",
+        SESSION: "superpay_session_v1",
+        THEME: "superpay_theme_v1",
+        TG_OFFSET: "superpay_tg_offset",
       };
 
       const MERCHANT_UPI_ID = "ravi9956@fam";
@@ -798,6 +811,18 @@
 
       function formatINR(num) { return "₹" + Number(num || 0).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
       function parseMoneyNum(str) { const n = Number(String(str || "").replace(/,/g, "")); return Number.isFinite(n) ? n : 0; }
+
+      function normalizeHistoryRecord(record, fallbackStatus) {
+        if (!record || typeof record !== "object") return record;
+        const normalized = { ...record };
+        if (fallbackStatus === "failed") {
+          normalized.status = "failed";
+          normalized.utrSubmitted = false;
+        } else if (fallbackStatus === "success") {
+          normalized.status = "success";
+        }
+        return normalized;
+      }
 
       function applyTheme(theme) {
         const next = theme === "light" ? "light" : "dark";
@@ -986,21 +1011,23 @@
         let touchedMobile = null;
         for (const m in users) {
           const u = users[m];
-          const pending = u.history?.pending || [];
-          const idx = pending.findIndex(x => x.reqId === reqId);
+          u.history = u.history || { success: [], pending: [], failed: [] };
+          const pending = u.history.pending || [];
+          const idx = pending.findIndex((x) => x.reqId === reqId);
           if (idx !== -1) {
             const [order] = pending.splice(idx, 1);
             order.resolvedAt = new Date().toLocaleString("en-IN");
             if (isApprove) {
               order.status = "success";
+              order.utrSubmitted = false;
               u.history.success.unshift(order);
               const amt = Number(order.amountNum) || parseMoneyNum(order.amount);
               const bonus = Number(order.bonusNum) || parseMoneyNum(order.bonus);
-              // Amount + commission both credited into main balance, and commission also tracked separately
               u.balance = Number((Number(u.balance || 0) + amt + bonus).toFixed(2));
               u.commission = Number((Number(u.commission || 0) + bonus).toFixed(2));
             } else {
               order.status = "failed";
+              order.utrSubmitted = false;
               u.history.failed.unshift(order);
             }
             touchedMobile = m;
@@ -1023,6 +1050,7 @@
           syncWalletUI();
           renderWithdrawalHistory();
           if (activeOrderStatus === "withdraw") renderOrderHistory();
+          else renderOrderHistory();
         }
       });
 
@@ -1051,7 +1079,7 @@
         const amtNum = Number(orderObj.amount);
         const bonusNum = Number(orderObj.bonus);
         const reqId = orderObj.reqId || genId("DP");
-        const taskId = orderObj.taskId || genId("WP");
+        const taskId = orderObj.taskId || genId("SP");
         const orderCode = orderObj.orderCode || taskId;
 
         activePaymentOrder = {
@@ -1064,6 +1092,7 @@
         };
 
         updateActiveUser((u) => {
+          u.history = u.history || { success: [], pending: [], failed: [] };
           const exists = u.history.pending.find((p) => p.reqId === reqId);
           if (!exists) {
             u.history.pending.unshift({
@@ -1160,7 +1189,7 @@
         const amtNum = Number(activePaymentOrder.amount);
         const bonusNum = Number(activePaymentOrder.bonus);
         const reqId = activePaymentOrder.reqId || genId("DP");
-        const taskId = activePaymentOrder.taskId || genId("WP");
+        const taskId = activePaymentOrder.taskId || genId("SP");
         const orderCode = activePaymentOrder.orderCode || taskId;
         const user = getActiveUser();
         const username = user?.username || "User";
@@ -1172,6 +1201,7 @@
         await sendDepositToTelegram(reqId, activeUserMobile, username, amtNum, utr, selectedMethod, screenshotFile, orderCode);
 
         updateActiveUser((u) => {
+          u.history = u.history || { success: [], pending: [], failed: [] };
           const existingIdx = u.history.pending.findIndex((p) => p.reqId === reqId);
           const record = {
             reqId,
@@ -1208,7 +1238,7 @@
         const amount = pickTierAmount(tier);
         const bonus = Math.max(25, Math.round(amount * 0.25));
         const source = providers[Math.floor(Math.random() * providers.length)];
-        const orderCode = genId("WP");
+        const orderCode = genId("SP");
         return { slotKey, intervalSec, amount, bonus, source, orderCode, state: "active", busy: false, entering };
       }
 
@@ -1275,9 +1305,9 @@
         activePriceTier = PRICE_TIERS[tier] ? tier : "all";
         document.querySelectorAll(".tier-btn").forEach((btn) => btn.classList.toggle("is-active", btn.dataset.priceTier === activePriceTier));
         const subEl = document.getElementById("tierBannerSub");
-        if (activePriceTier === "low") subEl.textContent = "Low range: ₹100–₹500 (₹50 steps) • Claim fast before they sell out";
-        else if (activePriceTier === "high") subEl.textContent = "High range: ₹550–₹1,000 (₹50 steps) • Claim fast before they sell out";
-        else subEl.textContent = "₹100–₹1,000 orders (₹50 steps) • Claim fast before they sell out";
+        if (subEl) {
+          subEl.textContent = "Instant Add Amount + Bonus • Payouts from 1Win, Stake, Parimatch, 4Rabet, 1xBet, MelBet, Betway, Dafabet, BC.Game, Mostbet";
+        }
         ordersFeed = slotIntervals.map((sec, idx) => makeOrder(idx + 1, sec, true, activePriceTier));
         startSlideFeed();
       }
@@ -1332,19 +1362,24 @@
 
       function renderOrderHistory() {
         const user = getActiveUser();
-        const historyData = user?.history || { success: [], pending: [], failed: [] };
+        const rawHistory = user?.history || { success: [], pending: [], failed: [] };
+        const historyData = {
+          success: (rawHistory.success || []).map((it) => normalizeHistoryRecord(it, "success")),
+          pending: rawHistory.pending || [],
+          failed:  (rawHistory.failed  || []).map((it) => normalizeHistoryRecord(it, "failed")),
+        };
         const titleEl = document.getElementById("ordersSectionTitle");
         const container = document.getElementById("ordersHistoryContainer");
 
         if (activeOrderStatus === "withdraw") { renderWithdrawalTab(container); return; }
 
         const items = historyData[activeOrderStatus] || [];
-        const badgeMap = {
-          success: { text: "✅ SUCCESS", cls: "is-approved", title: "SUCCESS ORDERS", emptyTitle: "No approved orders found", emptyDesc: "Your approved orders will appear here." },
-          pending: { text: "⌛ PENDING", cls: "", title: "PENDING ORDERS", emptyTitle: "No pending orders found", emptyDesc: "Claimed orders awaiting verification appear here." },
-          failed: { text: "❌ FAILED", cls: "is-rejected", title: "FAILED ORDERS", emptyTitle: "No rejected or cancelled orders found", emptyDesc: "Your rejected or cancelled orders will appear here." },
+        const tabMeta = {
+          success: { title: "SUCCESS ORDERS", emptyTitle: "No approved orders found", emptyDesc: "Your approved orders will appear here." },
+          pending: { title: "PENDING ORDERS", emptyTitle: "No pending orders found", emptyDesc: "Claimed orders awaiting verification appear here." },
+          failed:  { title: "FAILED ORDERS",  emptyTitle: "No rejected or cancelled orders found", emptyDesc: "Your rejected or cancelled orders will appear here." },
         };
-        const meta = badgeMap[activeOrderStatus];
+        const meta = tabMeta[activeOrderStatus] || tabMeta.pending;
         titleEl.textContent = items.length ? `${meta.title} (${items.length})` : meta.title;
         if (!items.length) {
           container.innerHTML = `<div class="empty-card"><div class="empty-icon">📪</div><h3>${meta.emptyTitle}</h3><p>${meta.emptyDesc}</p></div>`;
@@ -1352,12 +1387,22 @@
         }
         const isPendingTab = activeOrderStatus === "pending";
         container.innerHTML = `<div class="orders-list">${items.map((item) => {
+          const effectiveStatus =
+            activeOrderStatus === "failed"  ? "failed" :
+            activeOrderStatus === "success" ? "success" :
+            (item.status === "failed" || item.status === "success" ? item.status : "pending");
+
+          const isSuccess = effectiveStatus === "success";
+          const isFailed  = effectiveStatus === "failed";
+          const pillText  = isSuccess ? "✅ SUCCESS" : isFailed ? "❌ FAILED" : "⌛ PENDING";
+          const pillClass = isSuccess ? "is-approved" : isFailed ? "is-rejected" : "";
+
           const isSubmitted = item.status === "submitted" || Boolean(item.utrSubmitted) || Boolean(item.utr);
-          const showPendingActions = isPendingTab && item.status === "pending" && !isSubmitted;
-          const pillText = activeOrderStatus === "success" ? "✅ SUCCESS" : "⌛ PENDING";
+          const showPendingActions = isPendingTab && effectiveStatus === "pending" && !isSubmitted;
+
           return `
           <article class="history-card">
-            <div class="history-top"><div class="history-amount">₹${item.amount}</div><span class="status-pill ${meta.cls}">${pillText}</span></div>
+            <div class="history-top"><div class="history-amount">₹${item.amount}</div><span class="status-pill ${pillClass}">${pillText}</span></div>
             <div><span class="bonus-pill" style="margin-bottom:0;">🎁 +₹${item.bonus} bonus</span></div>
             <div class="order-source"><span>Payout Requests From</span><span class="source-tag">${item.source}</span></div>
             ${item.utr ? `<div class="history-meta">UTR: <strong>${item.utr}</strong>${item.method ? ` • ${item.method}` : ""}</div>` : ""}
@@ -1400,11 +1445,13 @@
             btn.addEventListener("click", () => {
               const reqId = btn.dataset.cancelOrder;
               updateActiveUser((u) => {
+                u.history = u.history || { success: [], pending: [], failed: [] };
                 const idx = u.history.pending.findIndex((p) => p.reqId === reqId && p.status === "pending" && !p.utrSubmitted && !p.utr);
                 if (idx !== -1) {
                   const [removed] = u.history.pending.splice(idx, 1);
                   removed.resolvedAt = new Date().toLocaleString("en-IN");
                   removed.status = "failed";
+                  removed.utrSubmitted = false;
                   u.history.failed.unshift(removed);
                 }
               });
@@ -1721,7 +1768,7 @@
         document.getElementById("supportTabHome").classList.toggle("is-active", !isChat);
         document.getElementById("supportTabChat").classList.toggle("is-active", isChat);
         if (isChat && !supportMsgs.children.length) {
-          appendSupportMsg("Hello! WatchPay live desk me aapka swagat hai. Kaise madad karein?", false);
+          appendSupportMsg("Hello! SUPER live desk me aapka swagat hai. Kaise madad karein?", false);
         }
       }
 
