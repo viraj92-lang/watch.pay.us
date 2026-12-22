@@ -20,11 +20,27 @@
       --accent-glow: rgba(34, 197, 122, 0.35);
       --toggle-bg: #1c2422;
       --toggle-icon: #facc15;
+      --step-inactive: #26312e;
+      --line-bg: #2b3835;
       --banner-bg: rgba(20, 74, 53, 0.45);
       --banner-border: rgba(34, 197, 122, 0.45);
       --tag-bg: rgba(59, 130, 246, 0.14);
       --tag-text: #7dd3fc;
       --tag-border: rgba(59, 130, 246, 0.35);
+      --badge-bg: #1c262b;
+      --badge-text: #93c5fd;
+      --pending-bg: rgba(245, 158, 11, 0.12);
+      --pending-border: rgba(245, 158, 11, 0.38);
+      --pending-text: #fbbf24;
+      --sold-bg: rgba(239, 68, 68, 0.12);
+      --sold-border: rgba(248, 113, 113, 0.45);
+      --sold-text: #f87171;
+      --danger-bg: rgba(127, 29, 29, 0.35);
+      --danger-border: rgba(248, 113, 113, 0.35);
+      --danger-text: #fca5a5;
+      --info-bg: rgba(30, 58, 138, 0.32);
+      --info-border: rgba(96, 165, 250, 0.35);
+      --info-text: #93c5fd;
       --logout-bg: linear-gradient(180deg, #ef4444, #dc2626);
     }
     html[data-theme="light"] {
@@ -42,11 +58,27 @@
       --accent-glow: rgba(22, 163, 99, 0.25);
       --toggle-bg: #e2e8f0;
       --toggle-icon: #0f172a;
+      --step-inactive: #cbd5e1;
+      --line-bg: #cbd5e1;
       --banner-bg: rgba(22, 163, 99, 0.12);
       --banner-border: rgba(22, 163, 99, 0.35);
       --tag-bg: rgba(37, 99, 235, 0.1);
       --tag-text: #1d4ed8;
       --tag-border: rgba(37, 99, 235, 0.25);
+      --badge-bg: #e2e8f0;
+      --badge-text: #1e3a8a;
+      --pending-bg: rgba(245, 158, 11, 0.14);
+      --pending-border: rgba(217, 119, 6, 0.4);
+      --pending-text: #b45309;
+      --sold-bg: rgba(254, 226, 226, 0.85);
+      --sold-border: rgba(220, 38, 38, 0.45);
+      --sold-text: #dc2626;
+      --danger-bg: rgba(254, 226, 226, 0.9);
+      --danger-border: rgba(220, 38, 38, 0.35);
+      --danger-text: #991b1b;
+      --info-bg: rgba(219, 234, 254, 0.9);
+      --info-border: rgba(37, 99, 235, 0.3);
+      --info-text: #1e40af;
       --logout-bg: linear-gradient(180deg, #ef4444, #dc2626);
     }
     * { box-sizing: border-box; }
@@ -74,143 +106,281 @@
     .brand { margin: 0; text-align: center; font-size: 30px; font-weight: 800; letter-spacing: 0.06em; }
     .brand span { color: var(--accent); }
     .subtitle { margin: 8px 0 22px; text-align: center; color: var(--muted); font-size: 14px; }
+    .stepper { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 0 0 24px; }
+    .step { width: 34px; height: 34px; border-radius: 999px; display: grid; place-items: center; font-size: 14px; font-weight: 700; background: var(--step-inactive); color: var(--muted); }
+    .step.is-active, .step.is-done { background: var(--accent); color: #052013; box-shadow: 0 0 18px var(--accent-glow); }
+    .step-line { width: 40px; height: 2px; background: var(--line-bg); }
+    .step-line.is-done { background: var(--accent); }
+    .success-banner { display: flex; align-items: flex-start; gap: 12px; padding: 14px; margin-bottom: 20px; border-radius: 14px; background: var(--banner-bg); border: 1px solid var(--banner-border); font-size: 13px; line-height: 1.45; }
+    .success-check { flex: 0 0 22px; height: 22px; border-radius: 6px; display: grid; place-items: center; background: var(--accent); color: #052013; font-weight: 800; font-size: 13px; }
     .page { display: none; }
     .page.is-active { display: block; }
     .field { margin-bottom: 14px; }
     .field label { display: block; margin-bottom: 8px; font-size: 13.5px; font-weight: 600; }
     .input-group { display: flex; align-items: center; height: 50px; border-radius: 12px; background: var(--input-bg); border: 1px solid var(--input-border); overflow: hidden; }
-    .prefix { display: inline-flex; align-items: center; gap: 8px; height: 100%; padding: 0 14px; font-weight: 600; color: var(--text); border-right: 1px solid var(--input-border); }
-    .input-icon { padding-left: 14px; color: var(--muted); }
+    .input-group:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
+    .prefix { display: inline-flex; align-items: center; gap: 8px; height: 100%; padding: 0 14px; font-weight: 600; color: var(--text); border-right: 1px solid var(--input-border); user-select: none; }
+    .input-icon { padding-left: 14px; color: var(--muted); user-select: none; }
     .input-group input { flex: 1; width: 100%; min-width: 0; height: 100%; padding: 0 14px; border: 0; background: transparent; color: var(--text); font-size: 15px; outline: none; }
+    .input-group input::placeholder { color: var(--muted); }
+    .toggle-password { height: 100%; padding: 0 14px; border: 0; background: transparent; color: var(--muted); font-size: 18px; cursor: pointer; }
     .submit-btn { width: 100%; height: 50px; margin-top: 6px; border: 0; border-radius: 14px; background: linear-gradient(180deg, #2fd488, var(--accent)); color: #062114; font-size: 15.5px; font-weight: 700; cursor: pointer; box-shadow: 0 10px 28px var(--accent-glow); }
     .danger-btn { width: 100%; height: 50px; border: 0; border-radius: 14px; background: var(--logout-bg); color: #ffffff; font-size: 15.5px; font-weight: 700; cursor: pointer; }
+    .forgot-wrap { margin-top: 14px; text-align: right; }
+    .center-link { margin-top: 14px; text-align: center; font-size: 14px; color: var(--muted); }
     .link-btn { padding: 0; border: 0; background: transparent; color: var(--accent); font: inherit; font-weight: 600; cursor: pointer; }
+    .link-btn.muted-link { color: var(--muted); }
+    .link-btn:hover { text-decoration: underline; }
     .card-footer { margin-top: 24px; text-align: center; font-size: 14px; color: var(--muted); }
+    .card-footer .eyebrow { margin: 0 0 8px; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; }
+    .card-footer p:last-child { margin: 0; }
     .status { min-height: 20px; margin-top: 10px; font-size: 13px; color: #f87171; text-align: center; }
-
+    .status.is-ok { color: var(--accent); }
     .dash-shell { min-height: 100dvh; max-width: 480px; margin: 0 auto; padding-bottom: 84px; background: var(--bg-bottom); }
-    .topbar { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; background: rgba(7, 17, 15, 0.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--card-border); }
-    html[data-theme="light"] .topbar { background: rgba(255, 255, 255, 0.92); }
+    .topbar {
+      position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 14px 16px; background: rgba(7, 17, 15, 0.92); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--card-border);
+    }
+    html[data-theme="light"] .topbar { background: rgba(255, 255, 255, 0.94); }
     .top-brand { display: flex; align-items: center; gap: 8px; font-size: 20px; font-weight: 800; letter-spacing: 0.05em; }
     .dot { width: 10px; height: 10px; border-radius: 999px; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
     .top-actions { display: flex; align-items: center; gap: 10px; }
-    .balance-pill { padding: 8px 16px; border-radius: 999px; background: linear-gradient(180deg, #2fd488, var(--accent)); color: #052013; font-weight: 800; font-size: 15px; }
+    .balance-pill { padding: 8px 16px; border-radius: 999px; background: linear-gradient(180deg, #2fd488, var(--accent)); color: #052013; font-weight: 800; font-size: 15px; box-shadow: 0 6px 20px var(--accent-glow); }
     .dash-content { padding: 14px 16px; }
     .stack { display: grid; gap: 14px; }
     .dash-tab { display: none; }
     .dash-tab.is-active { display: block; }
+    .subpage-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 12px 14px; border-radius: 16px; background: var(--surface-bg); border: 1px solid var(--card-border);
+    }
+    .back-pill-btn {
+      border: 1px solid var(--card-border); background: var(--surface-2); color: var(--text);
+      padding: 8px 12px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .subpage-title { font-size: 15px; font-weight: 800; }
+    .ticker { overflow: hidden; white-space: nowrap; padding: 12px 0; border-radius: 14px; background: var(--surface-bg); border: 1px solid var(--card-border); font-size: 13.5px; font-weight: 600; }
+    .ticker-track { display: inline-flex; align-items: center; gap: 36px; padding-left: 16px; animation: tickerSlide 28s linear infinite; will-change: transform; }
+    .ticker:hover .ticker-track { animation-play-state: paused; }
+    .ticker .amt { color: var(--accent); font-weight: 800; }
+    @keyframes tickerSlide { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
     .filter-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 6px; border-radius: 16px; background: var(--surface-bg); border: 1px solid var(--card-border); }
     .tier-btn { border: 0; border-radius: 12px; padding: 10px 8px; background: transparent; color: var(--muted); font-size: 12.5px; font-weight: 700; cursor: pointer; }
-    .tier-btn.is-active { background: linear-gradient(180deg, #22c57a, #10a360); color: #fff; }
+    .tier-btn.is-active { background: linear-gradient(180deg, #22c57a, #10a360); color: #fff; box-shadow: 0 6px 18px var(--accent-glow); }
     .sort-bar { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; border-radius: 14px; background: var(--surface-bg); border: 1px solid var(--card-border); border-top: 2px solid var(--accent); }
     .sort-label, .section-eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: var(--muted); border-left: 3px solid var(--accent); padding-left: 8px; text-transform: uppercase; }
     .sort-btn { border: 1px solid var(--card-border); background: var(--surface-2); color: var(--text); padding: 8px 12px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer; }
-
-    .live-banner {
-      display: flex; align-items: center; justify-content: space-between; gap: 14px;
-      padding: 18px 16px; border-radius: 20px;
-      background: linear-gradient(105deg, rgba(16, 24, 24, 0.96) 52%, rgba(16, 92, 62, 0.58) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+    .live-banner { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px; border-radius: 18px; background: var(--surface-bg); border: 1px solid var(--card-border); }
+    .live-banner h2 { margin: 0 0 6px; font-size: 18px; }
+    .live-banner p { margin: 0; color: var(--muted); font-size: 12.5px; line-height: 1.45; }
+    .orders-list { display: grid; gap: 12px; overflow: hidden; padding: 4px 2px; }
+    .order-card {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 18px 16px; border-radius: 18px; background: var(--surface-bg); border: 1px solid var(--card-border);
+      opacity: 1; transform: translate3d(0, 0, 0); max-height: 160px; overflow: hidden; will-change: transform, opacity;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
     }
-    .live-banner-left { display: flex; align-items: center; gap: 12px; }
-    .live-dot { width: 10px; height: 10px; border-radius: 999px; background: #22c57a; flex: 0 0 10px; box-shadow: 0 0 10px rgba(34, 197, 122, 0.6); }
-    .live-banner h2 { margin: 0 0 6px; font-size: 19px; font-weight: 800; color: #ffffff; }
-    .live-banner p { margin: 0; color: #b6c2bf; font-size: 13px; line-height: 1.45; }
-    .live-bolt { font-size: 32px; color: #facc15; filter: drop-shadow(0 0 12px rgba(250, 204, 21, 0.45)); }
-
-    .orders-list { display: grid; gap: 12px; }
-    .order-card { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 16px; border-radius: 18px; background: var(--surface-bg); border: 1px solid var(--card-border); }
+    .order-card.is-wiggle { animation: cardGentleWiggle 3.4s ease-in-out infinite; animation-delay: var(--wiggle-delay, 0s); }
+    @keyframes cardGentleWiggle {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+      25% { transform: translate3d(-1.8px, -1px, 0) rotate(-0.32deg); }
+      50% { transform: translate3d(1.8px, 0.5px, 0) rotate(0.32deg); }
+      75% { transform: translate3d(-1px, 0.6px, 0) rotate(-0.18deg); }
+    }
+    .order-card:hover { animation-play-state: paused; border-color: rgba(34, 197, 122, 0.45); box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25); }
     .order-amount { font-size: 24px; font-weight: 800; margin: 0 0 6px; }
     .bonus-pill { display: inline-block; padding: 4px 10px; border-radius: 999px; background: var(--banner-bg); border: 1px solid var(--banner-border); color: var(--accent); font-size: 12px; font-weight: 700; margin-bottom: 10px; }
-    .order-source { font-size: 12.5px; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+    .order-source { font-size: 12.5px; color: var(--muted); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .source-tag { padding: 3px 10px; border-radius: 999px; background: var(--tag-bg); border: 1px solid var(--tag-border); color: var(--tag-text); font-weight: 700; font-size: 11px; }
-    .pay-btn { min-width: 118px; padding: 12px 16px; border: 0; border-radius: 12px; background: linear-gradient(180deg, #2fd488, var(--accent)); color: #052013; font-weight: 800; font-size: 13px; cursor: pointer; }
+    .pay-btn { flex: 0 0 auto; min-width: 118px; padding: 12px 16px; border: 0; border-radius: 12px; background: linear-gradient(180deg, #2fd488, var(--accent)); color: #052013; font-weight: 800; font-size: 13px; cursor: pointer; box-shadow: 0 8px 20px var(--accent-glow); }
+    .guide-card { padding: 18px 16px; border-radius: 18px; background: var(--surface-bg); border: 1px solid var(--card-border); }
+    .guide-title { margin: 0 0 14px; font-size: 17px; font-weight: 800; display: flex; align-items: center; gap: 8px; border-left: 3px solid var(--accent); padding-left: 10px; }
+    .guide-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; font-size: 14px; line-height: 1.45; }
+    .guide-list li { display: flex; align-items: flex-start; gap: 10px; }
+    .step-badge { flex: 0 0 22px; height: 22px; border-radius: 6px; background: var(--badge-bg); color: var(--badge-text); font-size: 12px; font-weight: 700; display: grid; place-items: center; }
+    .guide-footer { margin: 14px 0 0; font-size: 13.5px; font-weight: 700; }
 
+    .segment-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; padding: 5px; border-radius: 16px; background: var(--surface-bg); border: 1px solid var(--card-border); }
+    .seg-btn { border: 0; border-radius: 12px; padding: 10px 4px; background: transparent; color: var(--muted); font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .seg-btn.is-active { background: linear-gradient(180deg, #22c57a, #10a360); color: #fff; box-shadow: 0 6px 18px var(--accent-glow); }
+
+    .empty-card { padding: 48px 20px; border-radius: 18px; background: var(--surface-bg); border: 1px solid var(--card-border); text-align: center; }
+    .empty-icon { font-size: 42px; margin-bottom: 10px; }
+    .empty-card h3 { margin: 0 0 6px; font-size: 17px; }
+    .empty-card p { margin: 0; color: var(--muted); font-size: 13.5px; }
+    .history-card { padding: 18px 16px; border-radius: 18px; background: var(--surface-bg); border: 1px solid var(--card-border); display: grid; gap: 10px; }
+    .history-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .history-amount { font-size: 21px; font-weight: 800; }
+    .status-pill { padding: 5px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 800; border: 1px solid var(--pending-border); background: var(--pending-bg); color: var(--pending-text); }
+    .status-pill.is-approved { border-color: var(--banner-border); background: var(--banner-bg); color: var(--accent); }
+    .status-pill.is-rejected { border-color: var(--sold-border); background: var(--sold-bg); color: var(--sold-text); }
+    .history-meta { font-size: 12.5px; color: var(--muted); }
+    .task-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12.5px; color: var(--muted); }
+    .task-id { color: var(--text); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; background: var(--surface-2); padding: 4px 8px; border-radius: 6px; border: 1px solid var(--card-border); }
+
+    .profile-hero { padding: 28px 18px 22px; border-radius: 20px; text-align: center; background: linear-gradient(180deg, rgba(16, 46, 36, 0.72), var(--surface-bg)); border: 1px solid var(--card-border); }
+    html[data-theme="light"] .profile-hero { background: linear-gradient(180deg, rgba(22, 163, 99, 0.14), var(--surface-bg)); }
+    .avatar-circle { width: 82px; height: 82px; margin: 0 auto 14px; border-radius: 999px; background: radial-gradient(circle, #22c57a 0%, #0d7a4c 72%); display: grid; place-items: center; font-size: 38px; box-shadow: 0 0 28px var(--accent-glow); }
+    .profile-handle { margin: 0 0 12px; font-size: 20px; font-weight: 800; }
+    .phone-chip { display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--card-border); font-size: 12.5px; color: var(--muted); }
+    .phone-chip button { border: 0; background: transparent; color: var(--text); cursor: pointer; padding: 0; font-size: 15px; }
+    .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .stat-card { padding: 18px 14px; border-radius: 18px; background: var(--surface-bg); border: 1px solid var(--card-border); text-align: center; }
+    .stat-icon { font-size: 24px; margin-bottom: 8px; }
+    .stat-val { font-size: 22px; font-weight: 800; color: var(--accent); margin-bottom: 4px; }
+    .stat-lbl { font-size: 11.5px; letter-spacing: 0.08em; color: var(--muted); font-weight: 700; }
+    .menu-card { padding: 14px 16px; border-radius: 18px; background: var(--surface-bg); border: 1px solid var(--card-border); display: grid; gap: 6px; }
+    .withdraw-form[hidden], .withdraw-form.is-hidden, form[hidden] { display: none !important; }
+    .menu-row { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 6px; border: 0; border-radius: 12px; background: transparent; color: var(--text); text-align: left; cursor: pointer; font: inherit; }
+    .menu-row:hover { background: var(--surface-2); }
+    .menu-left { display: flex; align-items: center; gap: 12px; }
+    .menu-title { font-size: 15px; font-weight: 700; }
+    .menu-sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+    .support-card { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px; border-radius: 18px; background: linear-gradient(90deg, rgba(16, 82, 56, 0.55), var(--surface-bg)); border: 1px solid var(--banner-border); color: var(--text); width: 100%; cursor: pointer; text-align: left; }
+    .balance-banner { padding: 18px; border-radius: 18px; background: linear-gradient(135deg, rgba(16, 82, 56, 0.55), var(--surface-bg)); border: 1px solid var(--banner-border); }
+    .balance-banner .amt { font-size: 30px; font-weight: 800; color: var(--accent); margin: 6px 0; }
+    .alert-danger { display: flex; align-items: center; gap: 10px; padding: 14px; border-radius: 14px; background: var(--danger-bg); border: 1px solid var(--danger-border); color: var(--danger-text); font-size: 13px; }
+    .method-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 6px; border-radius: 16px; background: var(--surface-bg); border: 1px solid var(--card-border); }
+    .method-btn { padding: 12px; border: 0; border-radius: 12px; background: transparent; color: var(--muted); font-weight: 700; font-size: 14px; cursor: pointer; }
+    .method-btn.is-active { background: linear-gradient(180deg, #22c57a, #10a360); color: #fff; box-shadow: 0 6px 18px var(--accent-glow); }
+    .hint-line { font-size: 12px; color: var(--muted); margin-top: 6px; }
+    .info-box { display: flex; align-items: flex-start; gap: 10px; padding: 14px; border-radius: 14px; background: var(--info-bg); border: 1px solid var(--info-border); color: var(--info-text); font-size: 12.5px; line-height: 1.45; }
+
+    /* PAYMENT MODAL */
     .payment-modal[hidden] { display: none; }
     .payment-modal { position: fixed; inset: 0; z-index: 70; background: #f5f7fb; overflow-y: auto; display: flex; flex-direction: column; align-items: center; }
-    .pay-sheet { width: 100%; max-width: 440px; min-height: 100dvh; background: #ffffff; color: #0f172a; }
-    .pay-header { background: #3d5afe; color: #fff; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; font-weight: 700; }
+    .pay-sheet { width: 100%; max-width: 440px; min-height: 100dvh; background: #f5f7fb; color: #0f172a; display: flex; flex-direction: column; }
+    .pay-header { position: sticky; top: 0; z-index: 10; background: #3d5afe; color: #ffffff; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; }
     .pay-back-btn { border: 0; background: rgba(255,255,255,0.18); color: #fff; width: 34px; height: 34px; border-radius: 10px; font-size: 18px; cursor: pointer; }
-    .pay-body { padding: 14px 16px 24px; display: grid; gap: 12px; }
+    .pay-header-title { font-size: 18px; font-weight: 700; }
+    .pay-timer { font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .pay-body { padding: 12px 16px 22px; background: #ffffff; flex: 1; display: grid; gap: 9px; align-content: start; }
     .pay-amt-label { text-align: center; color: #64748b; font-size: 13px; margin: 0; }
     .pay-amt-value { text-align: center; color: #2440d8; font-size: 32px; font-weight: 800; margin: 0; }
     .pay-upi-box { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; border-radius: 12px; background: #f8fafc; border: 1px solid #e2e8f0; }
+    .pay-upi-lbl { font-size: 11px; color: #64748b; text-transform: uppercase; font-weight: 700; }
+    .pay-upi-val { font-size: 15px; font-weight: 700; color: #0f172a; word-break: break-all; }
     .pay-copy-btn { border: 0; border-radius: 8px; background: #3d5afe; color: #fff; padding: 7px 16px; font-size: 13px; font-weight: 700; cursor: pointer; }
-    .pay-qr-wrap { display: grid; place-items: center; }
-    .pay-qr-img {
-      width: 204px; height: 204px; object-fit: contain;
-      border: 1px solid #e2e8f0; border-radius: 14px; padding: 6px; background: #fff;
-      pointer-events: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+    .pay-sub-note { text-align: center; font-size: 13.5px; font-weight: 600; color: #334155; margin: 0; }
+    .pay-qr-wrap { display: grid; place-items: center; padding: 2px 0; }
+    .pay-qr-img { width: 204px; height: 204px; object-fit: contain; border: 1px solid #e2e8f0; border-radius: 14px; padding: 6px; background: #fff; user-select: none; -webkit-user-drag: none; pointer-events: none; }
+    .pay-methods-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 11px 12px; display: grid; gap: 8px; }
+    .pay-methods-title { font-size: 14.5px; font-weight: 700; color: #0f172a; margin: 0; }
+    .pay-method-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 12px; background: #ffffff; border: 1px solid #e2e8f0; cursor: pointer; }
+    .pay-method-left { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; color: #0f172a; }
+    .pay-method-badge { font-size: 11px; font-weight: 800; padding: 3px 6px; border-radius: 6px; background: #e0f2fe; color: #0369a1; }
+    .pay-method-badge.pp { background: #ede9fe; color: #5b21b6; }
+    .pay-method-badge.gpay { background: #e8f0fe; color: #1a73e8; }
+    .pay-method-radio { width: 18px; height: 18px; accent-color: #3d5afe; }
+    .pay-now-btn {
+      width: 100%; height: 46px; margin-top: 4px; border: 0; border-radius: 10px;
+      background: linear-gradient(180deg, #2fd488, #22c57a); color: #052013;
+      font-size: 15px; font-weight: 800; cursor: pointer;
     }
-    .pay-methods-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 12px; display: grid; gap: 8px; }
-    .pay-method-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; border-radius: 12px; background: #fff; border: 1px solid #e2e8f0; cursor: pointer; font-weight: 600; }
-    .pay-now-btn { width: 100%; height: 46px; border: 0; border-radius: 10px; background: linear-gradient(180deg, #2fd488, #22c57a); color: #052013; font-size: 15px; font-weight: 800; cursor: pointer; }
-    .pay-utr-input-wrap { display: flex; align-items: center; gap: 10px; height: 46px; padding: 0 12px; border-radius: 10px; border: 1px solid #cbd5e1; }
-    .pay-utr-input-wrap input { flex: 1; border: 0; outline: none; font-size: 14px; }
-    .pay-submit-btn { width: 100%; height: 48px; border: 0; border-radius: 10px; background: #3d5afe; color: #fff; font-size: 15px; font-weight: 700; cursor: pointer; }
-    .pay-status { text-align: center; font-size: 13px; color: #16a34a; min-height: 18px; margin: 0; }
+    .pay-now-btn:active { opacity: 0.9; }
+    .pay-utr-head { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: #0f172a; margin-top: 12px; }
+    .pay-utr-guide { font-size: 12px; color: #3d5afe; font-weight: 600; cursor: pointer; background: transparent; border: 0; padding: 0; }
+    .pay-utr-input-wrap { display: flex; align-items: center; gap: 10px; height: 46px; padding: 0 12px; border-radius: 10px; border: 1px solid #cbd5e1; background: #ffffff; }
+    .pay-utr-input-wrap span { font-size: 13px; font-weight: 800; color: #0f172a; white-space: nowrap; }
+    .pay-utr-input-wrap input { flex: 1; border: 0; outline: none; font-size: 14px; color: #0f172a; background: transparent; min-width: 0; }
+    .pay-upload-box {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 11px 12px; border-radius: 10px; border: 1.5px dashed #3d5afe; background: #f0f4ff;
+      cursor: pointer; font-size: 13.5px; font-weight: 700; color: #1e40af;
+    }
+    .pay-upload-box input[type="file"] { display: none; }
+    .pay-upload-preview { max-height: 110px; border-radius: 8px; border: 1px solid #cbd5e1; object-fit: contain; justify-self: center; display: none; }
+    .pay-upload-preview.is-visible { display: block; }
+    .pay-submit-btn { width: 100%; height: 48px; border: 0; border-radius: 10px; background: #3d5afe; color: #ffffff; font-size: 15px; font-weight: 700; cursor: pointer; }
+    .pay-status { text-align: center; font-size: 13px; color: #dc2626; min-height: 18px; margin: 0; }
+    .pay-status.is-ok { color: #16a34a; }
+    .pay-secured { text-align: center; font-size: 12px; color: #64748b; margin: 2px 0 0; }
+
+    /* CUSTOMER SUPPORT MODAL */
+    .support-modal[hidden] { display: none; }
+    .support-modal { position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, 0.72); backdrop-filter: blur(6px); display: grid; place-items: center; padding: 10px; }
+    .support-sheet { position: relative; width: 100%; max-width: 440px; height: min(92dvh, 780px); border-radius: 22px; overflow: hidden; background: #ffffff; color: #0f172a; display: grid; grid-template-rows: auto 1fr auto; box-shadow: 0 28px 80px rgba(0, 0, 0, 0.6); }
+    .support-header { background: #00a8ff; color: #ffffff; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .support-header-left { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; }
+    .support-icon-btn { width: 34px; height: 34px; border: 0; border-radius: 10px; background: rgba(255, 255, 255, 0.16); color: #fff; font-size: 18px; cursor: pointer; }
+    .support-home { background: linear-gradient(180deg, #00a8ff 0%, #00a8ff 54%, #ffffff 54%, #ffffff 100%); padding: 18px 18px 12px; display: grid; align-content: start; gap: 16px; overflow-y: auto; }
+    .support-home h2 { margin: 8px 0 6px; color: #fff; font-size: 30px; }
+    .support-home p { margin: 0; color: rgba(255, 255, 255, 0.95); font-size: 15px; line-height: 1.45; }
+    .support-card-box { background: #fff; border-radius: 16px; padding: 16px; box-shadow: 0 10px 28px rgba(15, 23, 42, 0.14); border: 1px solid #e2e8f0; }
+    .support-search { width: 100%; height: 46px; border-radius: 10px; border: 1.5px solid #334155; padding: 0 12px; font-size: 15px; color: #0f172a; outline: none; margin-top: 10px; }
+    .faq-list { display: grid; gap: 8px; margin-top: 12px; }
+    .faq-item { border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px 12px; background: #f8fafc; font-size: 13px; text-align: left; cursor: pointer; color: #0f172a; }
+    .new-conv-btn { width: 100%; background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 18px 16px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 10px 28px rgba(15, 23, 42, 0.14); cursor: pointer; text-align: left; color: #0f172a; }
+    .support-chat { display: grid; grid-template-rows: 1fr auto; height: 100%; background: #ffffff; overflow: hidden; }
+    .chat-messages { padding: 16px; overflow-y: auto; display: grid; gap: 12px; align-content: start; }
+    .chat-row { display: flex; align-items: flex-end; gap: 8px; }
+    .chat-row.is-user { justify-content: flex-end; }
+    .chat-bubble { max-width: 78%; padding: 12px 15px; border-radius: 16px; font-size: 15px; line-height: 1.4; background: #16a34a; color: #ffffff; word-break: break-word; }
+    .chat-row.is-user .chat-bubble { background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc; }
+    .chat-composer-wrap { border-top: 1px solid #e2e8f0; background: #fff; }
+    .chat-composer { display: flex; align-items: center; gap: 6px; padding: 8px 12px; }
+    .chat-composer input { flex: 1; border: 0; outline: none; font-size: 15px; color: #0f172a; background: transparent; padding: 8px 4px; }
+    .chat-tool-btn { border: 0; background: transparent; color: #334155; font-size: 19px; cursor: pointer; padding: 6px; }
+    .support-footer-bar { background: #ffffff; border-top: 1px solid #e2e8f0; display: grid; grid-template-columns: 1fr 1fr; padding: 8px 0 4px; }
+    .support-tab-btn { border: 0; background: transparent; color: #334155; font-size: 20px; cursor: pointer; padding: 4px; }
+    .support-tab-btn.is-active { color: #00a8ff; }
+    .support-powered { grid-column: 1 / -1; text-align: center; font-size: 12px; color: #475569; padding: 4px 0 6px; }
 
     .bottom-nav { position: fixed; left: 50%; bottom: 0; transform: translateX(-50%); width: 100%; max-width: 480px; display: grid; grid-template-columns: repeat(3, 1fr); padding: 10px 8px 12px; background: rgba(7, 15, 13, 0.96); border-top: 1px solid var(--card-border); z-index: 30; }
-    html[data-theme="light"] .bottom-nav { background: rgba(255, 255, 255, 0.96); }
+    html[data-theme="light"] .bottom-nav { background: rgba(255, 255, 255, 0.98); }
     .nav-btn { border: 0; background: transparent; color: var(--muted); display: grid; justify-items: center; gap: 4px; font-size: 12px; font-weight: 600; cursor: pointer; }
     .nav-btn.is-active { color: var(--accent); }
-    .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .stat-card { padding: 18px 14px; border-radius: 18px; background: var(--surface-bg); border: 1px solid var(--card-border); text-align: center; }
-    .stat-val { font-size: 22px; font-weight: 800; color: var(--accent); margin-top: 4px; }
-    .profile-hero { padding: 24px 16px; border-radius: 20px; text-align: center; background: var(--surface-bg); border: 1px solid var(--card-border); }
   </style>
 </head>
 <body>
   <div class="app-view is-active" id="authView">
     <div class="auth-shell">
       <main class="auth-card">
-        <button type="button" class="theme-toggle js-theme-toggle" aria-label="Toggle theme">🌙</button>
+        <button type="button" class="theme-toggle js-theme-toggle" aria-label="Toggle color theme" aria-pressed="false">🌙</button>
         <h1 class="brand">SUPER <span>PAY</span></h1>
-        <section class="page is-active" id="loginPage">
+        <section class="page is-active" id="loginPage" aria-label="Login">
           <p class="subtitle">Login with your registered account</p>
-          <form id="loginForm">
-            <div class="field">
-              <label for="loginMobile">Mobile Number</label>
-              <div class="input-group">
-                <span class="prefix">🇮🇳 +91</span>
-                <input id="loginMobile" type="tel" maxlength="10" placeholder="10-digit number" required />
-              </div>
-            </div>
-            <div class="field">
-              <label for="loginPassword">Password</label>
-              <div class="input-group">
-                <span class="input-icon">🔒</span>
-                <input id="loginPassword" type="password" placeholder="Enter password" required />
-              </div>
-            </div>
+          <form id="loginForm" novalidate>
+            <div class="field"><label for="loginMobile">Mobile Number</label><div class="input-group"><span class="prefix">🇮🇳 +91</span><input id="loginMobile" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit number" required /></div></div>
+            <div class="field"><label for="loginPassword">Password</label><div class="input-group"><span class="input-icon">🔒</span><input id="loginPassword" type="password" placeholder="Enter your password" required /><button type="button" class="toggle-password" data-target="loginPassword" aria-label="Toggle password">👁</button></div></div>
             <button type="submit" class="submit-btn">🔒 Login</button>
-            <p class="status" id="loginStatus"></p>
+            <p class="status" id="loginStatus" role="alert"></p>
+            <div class="forgot-wrap"><button type="button" class="link-btn" data-show-page="forgotPage">Forgot password?</button></div>
           </form>
-          <footer class="card-footer">New here? <button type="button" class="link-btn" data-show-page="registerPage">Create one →</button></footer>
+          <footer class="card-footer"><p class="eyebrow">New here?</p><p>Don't have an account? <button type="button" class="link-btn" data-show-page="registerPage">Create one →</button></p></footer>
         </section>
-
-        <section class="page" id="registerPage">
-          <p class="subtitle">Create your account</p>
-          <form id="registerForm">
-            <div class="field">
-              <label for="regUsername">Username</label>
-              <div class="input-group"><input id="regUsername" type="text" placeholder="Username" required /></div>
+        <section class="page" id="registerPage" aria-label="Register">
+          <p class="subtitle">Create your account &amp; save locally</p>
+          <div class="stepper"><span class="step is-active" id="regStep1">1</span><span class="step-line" id="regLine1"></span><span class="step" id="regStep2">2</span></div>
+          <form id="registerForm" novalidate>
+            <div id="regStep1Fields">
+              <div class="field"><label for="regUsername">Username</label><div class="input-group"><span class="input-icon">👤</span><input id="regUsername" type="text" placeholder="Choose a username" required /></div></div>
+              <div class="field"><label for="regMobile">Mobile Number</label><div class="input-group"><span class="prefix">🇮🇳 +91</span><input id="regMobile" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit number" required /></div></div>
+              <div class="field"><label for="regPassword">Password</label><div class="input-group"><span class="input-icon">🔒</span><input id="regPassword" type="password" placeholder="At least 6 characters" required /><button type="button" class="toggle-password" data-target="regPassword" aria-label="Toggle password">👁</button></div></div>
+              <div class="field"><label for="regConfirmPassword">Confirm Password</label><div class="input-group"><span class="input-icon">🔐</span><input id="regConfirmPassword" type="password" placeholder="Re-enter password" required /><button type="button" class="toggle-password" data-target="regConfirmPassword" aria-label="Toggle password">👁</button></div></div>
+              <button type="button" class="submit-btn" id="regSendOtpBtn">✉️ Send OTP</button>
             </div>
-            <div class="field">
-              <label for="regMobile">Mobile Number</label>
-              <div class="input-group">
-                <span class="prefix">🇮🇳 +91</span>
-                <input id="regMobile" type="tel" maxlength="10" placeholder="10-digit number" required />
-              </div>
+            <div id="regStep2Fields" hidden>
+              <div class="field"><label for="regOtp">Enter OTP</label><div class="input-group"><input id="regOtp" type="text" inputmode="numeric" maxlength="6" placeholder="6-digit OTP" /></div></div>
+              <button type="submit" class="submit-btn">Verify &amp; Create Account</button>
+              <div class="center-link"><button type="button" class="link-btn muted-link" id="regBackBtn">← Back to details</button></div>
             </div>
-            <div class="field">
-              <label for="regPassword">Password</label>
-              <div class="input-group"><input id="regPassword" type="password" placeholder="At least 6 chars" required /></div>
-            </div>
-            <button type="submit" class="submit-btn">Create Account</button>
-            <p class="status" id="regStatus"></p>
+            <p class="status" id="registerStatus" role="alert"></p>
           </form>
-          <footer class="card-footer">Already registered? <button type="button" class="link-btn" data-show-page="loginPage">Login →</button></footer>
+          <footer class="card-footer"><p class="eyebrow">Have an account?</p><p>Already registered? <button type="button" class="link-btn" data-show-page="loginPage">Login →</button></p></footer>
+        </section>
+        <section class="page" id="forgotPage" aria-label="Forgot Password">
+          <p class="subtitle">Reset your registered account password</p>
+          <div class="stepper"><span class="step is-active" id="fpStep1">1</span><span class="step-line" id="fpLine1"></span><span class="step" id="fpStep2">2</span><span class="step-line" id="fpLine2"></span><span class="step" id="fpStep3">3</span></div>
+          <div class="success-banner" id="fpSuccessBanner" hidden><span class="success-check">✓</span><div>Password updated successfully! <button type="button" class="link-btn" data-show-page="loginPage">Login now →</button></div></div>
+          <form id="forgotForm" novalidate>
+            <div id="fpStep1Fields"><div class="field"><label for="fpMobile">Registered Mobile Number</label><div class="input-group"><span class="prefix">🇮🇳 +91</span><input id="fpMobile" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit number" required /></div></div><button type="button" class="submit-btn" id="fpSendOtpBtn">✉️ Send OTP</button></div>
+            <div id="fpStep2Fields" hidden><div class="field"><label for="fpOtp">Verification OTP</label><div class="input-group"><input id="fpOtp" type="text" inputmode="numeric" maxlength="6" placeholder="Enter 6-digit OTP" /></div></div><button type="button" class="submit-btn" id="fpVerifyOtpBtn">Verify OTP</button></div>
+            <div id="fpStep3Fields" hidden><div class="field"><label for="fpNewPassword">New Password</label><div class="input-group"><span class="input-icon">🔒</span><input id="fpNewPassword" type="password" placeholder="At least 6 characters" /><button type="button" class="toggle-password" data-target="fpNewPassword" aria-label="Toggle password">👁</button></div></div><div class="field"><label for="fpConfirmPassword">Confirm New Password</label><div class="input-group"><span class="input-icon">🔐</span><input id="fpConfirmPassword" type="password" placeholder="Re-enter password" /><button type="button" class="toggle-password" data-target="fpConfirmPassword" aria-label="Toggle password">👁</button></div></div><button type="submit" class="submit-btn">🔐 Reset Password</button></div>
+            <p class="status" id="forgotStatus" role="alert"></p>
+            <div class="center-link"><button type="button" class="link-btn muted-link" data-show-page="loginPage">← Back to Login</button></div>
+          </form>
         </section>
       </main>
     </div>
@@ -222,14 +392,26 @@
         <div class="top-brand"><span class="dot"></span><span>SUPER PAY</span></div>
         <div class="top-actions">
           <div class="balance-pill" id="walletBalance">₹0.00</div>
-          <button type="button" class="theme-toggle js-theme-toggle" aria-label="Toggle theme">🌙</button>
+          <button type="button" class="theme-toggle js-theme-toggle" aria-label="Toggle color theme" aria-pressed="false">🌙</button>
         </div>
       </header>
 
       <main class="dash-content">
         <section class="dash-tab is-active" id="tabHome">
           <div class="stack">
-            <div class="filter-bar">
+            <div class="ticker" aria-label="Recent withdrawals">
+              <div class="ticker-track">
+                <span>👤 Dinesh Kaur • <span class="amt">₹48,711.00</span> withdrawn</span>
+                <span>👤 Rahul Verma • <span class="amt">₹19,450.00</span> withdrawn</span>
+                <span>👤 Priya Singh • <span class="amt">₹32,800.00</span> withdrawn</span>
+                <span>👤 Aman Patel • <span class="amt">₹12,300.00</span> withdrawn</span>
+                <span>👤 Dinesh Kaur • <span class="amt">₹48,711.00</span> withdrawn</span>
+                <span>👤 Rahul Verma • <span class="amt">₹19,450.00</span> withdrawn</span>
+                <span>👤 Priya Singh • <span class="amt">₹32,800.00</span> withdrawn</span>
+                <span>👤 Aman Patel • <span class="amt">₹12,300.00</span> withdrawn</span>
+              </div>
+            </div>
+            <div class="filter-bar" role="tablist" aria-label="Price range">
               <button type="button" class="tier-btn is-active" data-price-tier="all">All</button>
               <button type="button" class="tier-btn" data-price-tier="low">Low ₹100–₹500</button>
               <button type="button" class="tier-btn" data-price-tier="high">High ₹550–₹1,000</button>
@@ -238,62 +420,148 @@
               <span class="sort-label">SORT BY PRICE</span>
               <button type="button" class="sort-btn" id="sortOrdersBtn">⇅ High to Low</button>
             </div>
-
             <div class="live-banner">
-              <div class="live-banner-left">
-                <span class="live-dot"></span>
-                <div>
-                  <h2>🔥 Live Orders</h2>
-                  <p>Instant Add Amount + Bonus • Payouts from 1Win, Stake, Parimatch, 4Rabet, 1xBet, MelBet, Betway, Dafabet, BC.Game, Mostbet</p>
-                </div>
+              <div>
+                <h2>🔥 Live Orders (18 Slots)</h2>
+                <p id="tierBannerSub">₹100–₹1,000 orders (₹50 steps) • Claim fast before they sell out</p>
               </div>
-              <span class="live-bolt">⚡</span>
+              <span style="font-size:28px;">⚡</span>
             </div>
-
             <div class="orders-list" id="ordersList"></div>
+            <section class="guide-card">
+              <h3 class="guide-title">📋 How to Place an Order</h3>
+              <ol class="guide-list">
+                <li><span class="step-badge">1</span><span>Go to the Home page.</span></li>
+                <li><span class="step-badge">2</span><span>Check the available orders.</span></li>
+                <li><span class="step-badge">3</span><span>Click Pay Order on your preferred order.</span></li>
+                <li><span class="step-badge">4</span><span>Pay via UPI/QR, submit your UTR / Ref No, and upload screenshot.</span></li>
+                <li><span class="step-badge">5</span><span>Once verified, the order amount + your commission will be credited to your SUPER PAY account.</span></li>
+              </ol>
+              <p class="guide-footer">The more orders you complete, the more you earn! 🚀💰</p>
+            </section>
           </div>
         </section>
 
         <section class="dash-tab" id="tabOrders">
-          <div class="section-eyebrow">ORDERS HISTORY</div>
-          <div id="ordersHistoryContainer" style="margin-top:12px;display:grid;gap:10px;"></div>
+          <div class="stack">
+            <div class="segment-bar" role="tablist">
+              <button type="button" class="seg-btn is-active" data-order-status="success">✅ Success</button>
+              <button type="button" class="seg-btn" data-order-status="pending">⌛ Pending</button>
+              <button type="button" class="seg-btn" data-order-status="failed">❌ Failed</button>
+              <button type="button" class="seg-btn" data-order-status="withdraw">💸 Withdraw</button>
+            </div>
+            <div class="section-eyebrow" id="ordersSectionTitle">APPROVED ORDERS</div>
+            <div id="ordersHistoryContainer"></div>
+          </div>
         </section>
 
         <section class="dash-tab" id="tabProfile">
           <div class="stack">
             <div class="profile-hero">
-              <h2 id="profileUsername" style="margin:0 0 6px;">User</h2>
-              <div id="profilePhoneText" style="color:var(--muted);">······0000</div>
+              <div class="avatar-circle">👤</div>
+              <h2 class="profile-handle" id="profileUsername">User</h2>
+              <div class="phone-chip"><span>PHONE</span><span id="profilePhoneText">······0000</span><button type="button" id="togglePhoneBtn" aria-label="Toggle phone">👁</button></div>
             </div>
             <div class="stats-grid">
-              <div class="stat-card">
-                <div style="font-size:12px;color:var(--muted);font-weight:700;">WALLET</div>
-                <div class="stat-val" id="statWallet">₹0.00</div>
-              </div>
-              <div class="stat-card">
-                <div style="font-size:12px;color:var(--muted);font-weight:700;">RETURN (25%)</div>
-                <div class="stat-val" id="statCommission">₹0.00</div>
-              </div>
+              <div class="stat-card"><div class="stat-icon">💰</div><div class="stat-val" id="statWallet">₹0.00</div><div class="stat-lbl">WALLET</div></div>
+              <div class="stat-card"><div class="stat-icon">📈</div><div class="stat-val" id="statCommission">₹0.00</div><div class="stat-lbl">COMMISSION</div></div>
+            </div>
+            <div class="menu-card">
+              <div class="section-eyebrow" style="margin-bottom:6px;">QUICK ACTIONS</div>
+              <button type="button" class="menu-row" data-open-page="pageWithdraw"><span class="menu-left"><span>💸</span><span class="menu-title">Request Withdrawal</span></span><span>→</span></button>
+              <button type="button" class="menu-row" data-open-page="pageHistory"><span class="menu-left"><span>📜</span><span class="menu-title">Withdrawal History</span></span><span>→</span></button>
+            </div>
+            <button type="button" class="support-card" id="supportBtn"><span class="menu-left"><span style="font-size:24px;">💬</span><span><div class="menu-title">Customer Support</div><div class="menu-sub" id="supportStatusText">We're online – tap to chat</div></span></span><span>→</span></button>
+            <div class="menu-card">
+              <div class="section-eyebrow" style="margin-bottom:6px;">ACCOUNT SETTINGS</div>
+              <button type="button" class="menu-row" data-open-page="pagePassword"><span class="menu-left"><span>🔒</span><span class="menu-title">Change Password</span></span><span>→</span></button>
             </div>
             <button type="button" class="danger-btn" id="logoutBtn">🚪 Logout</button>
+          </div>
+        </section>
+
+        <!-- PAGE 1: REQUEST WITHDRAWAL -->
+        <section class="dash-tab" id="pageWithdraw">
+          <div class="stack">
+            <div class="subpage-bar">
+              <button type="button" class="back-pill-btn" data-back-profile>← Back to Profile</button>
+              <span class="subpage-title">💸 Request Withdrawal</span>
+            </div>
+            <div><h2 style="margin:0 0 4px;">Withdraw Funds</h2><p class="menu-sub" style="margin:0;">Choose your payout method and submit a request.</p></div>
+            <div class="balance-banner"><div class="section-eyebrow">AVAILABLE BALANCE</div><div class="amt" id="withdrawBalanceAmt">₹0.00</div><div class="menu-sub">Funds will be deducted immediately upon request.</div></div>
+            <div class="alert-danger" id="withdrawAlert"><span>⚠️</span><span>Insufficient balance. Please earn some balance before requesting a withdrawal.</span></div>
+            <div class="method-tabs" role="tablist" aria-label="Withdrawal method">
+              <button type="button" class="method-btn is-active" data-method="bank" aria-selected="true">🏦 Bank Transfer</button>
+              <button type="button" class="method-btn" data-method="upi" aria-selected="false">📱 UPI</button>
+            </div>
+            <form class="menu-card withdraw-form" id="bankWithdrawForm" novalidate>
+              <div class="section-eyebrow" style="margin-bottom:8px;">BANK TRANSFER DETAILS</div>
+              <div class="field"><label for="bankHolder">Account Holder Name</label><div class="input-group"><input id="bankHolder" type="text" placeholder="e.g., Rajesh Sharma" required /></div></div>
+              <div class="field"><label for="bankName">Bank Name</label><div class="input-group"><input id="bankName" type="text" placeholder="e.g., State Bank of India" required /></div></div>
+              <div class="field"><label for="bankAccount">Account Number</label><div class="input-group"><input id="bankAccount" type="text" inputmode="numeric" placeholder="Enter your account number" required /></div></div>
+              <div class="field"><label for="bankIfsc">IFSC Code</label><div class="input-group"><input id="bankIfsc" type="text" placeholder="E.G., SBIN0001234" required /></div></div>
+              <div class="field"><label for="bankAmount">Withdrawal Amount (₹)</label><div class="input-group"><input id="bankAmount" type="number" min="1" step="0.01" placeholder="Enter amount" required /></div><div class="hint-line" id="bankMaxHint">💡 Max available: ₹0.00</div></div>
+              <button type="submit" class="submit-btn">🏦 Submit Bank Withdrawal</button>
+              <p class="status" id="withdrawStatus" role="alert"></p>
+              <div class="info-box"><span>ℹ️</span><span>Bank transfers are usually processed within 4–5 minutes.</span></div>
+            </form>
+            <form class="menu-card withdraw-form is-hidden" id="upiWithdrawForm" hidden novalidate>
+              <div class="section-eyebrow" style="margin-bottom:8px;">UPI WITHDRAWAL DETAILS</div>
+              <div class="field"><label for="upiId">UPI ID</label><div class="input-group"><input id="upiId" type="text" placeholder="e.g., yourname@upi" /></div><div class="hint-line">💡 Use your correct UPI ID – payouts are sent here instantly.</div></div>
+              <div class="field"><label for="upiAmount">Withdrawal Amount (₹)</label><div class="input-group"><input id="upiAmount" type="number" min="1" step="0.01" placeholder="Enter amount" /></div><div class="hint-line" id="upiMaxHint">💡 Max available: ₹0.00</div></div>
+              <button type="submit" class="submit-btn">📱 Submit UPI Withdrawal</button>
+              <p class="status" id="upiStatus" role="alert"></p>
+              <div class="info-box"><span>⚡</span><span>UPI withdrawals are usually processed within 2–4 minutes.</span></div>
+            </form>
+          </div>
+        </section>
+
+        <!-- PAGE 2: WITHDRAWAL HISTORY -->
+        <section class="dash-tab" id="pageHistory">
+          <div class="stack">
+            <div class="subpage-bar">
+              <button type="button" class="back-pill-btn" data-back-profile>← Back to Profile</button>
+              <span class="subpage-title">📜 Withdrawal History</span>
+            </div>
+            <div><h2 style="margin:0 0 4px;">Withdrawal History</h2><p class="menu-sub" style="margin:0;">Track all your withdrawal requests in one place.</p></div>
+            <div class="section-eyebrow">RECENT REQUESTS</div>
+            <div id="withdrawalHistoryList"><div class="empty-card"><div class="empty-icon">📪</div><h3>No withdrawal requests yet</h3><p>Your withdrawal history will appear here.</p></div></div>
+          </div>
+        </section>
+
+        <!-- PAGE 3: CHANGE PASSWORD -->
+        <section class="dash-tab" id="pagePassword">
+          <div class="stack">
+            <div class="subpage-bar">
+              <button type="button" class="back-pill-btn" data-back-profile>← Back to Profile</button>
+              <span class="subpage-title">🔒 Change Password</span>
+            </div>
+            <form class="menu-card" id="changePassForm">
+              <div class="section-eyebrow" style="margin-bottom:8px;">CHANGE PASSWORD</div>
+              <div class="field"><label for="currentPass">Current Password</label><div class="input-group"><input id="currentPass" type="password" placeholder="Enter current password" required /></div></div>
+              <div class="field"><label for="newPass">New Password</label><div class="input-group"><input id="newPass" type="password" placeholder="At least 6 characters" required /></div></div>
+              <button type="submit" class="submit-btn">Update Password</button>
+              <p class="status" id="changePassStatus" role="alert"></p>
+            </form>
           </div>
         </section>
       </main>
 
       <nav class="bottom-nav">
-        <button type="button" class="nav-btn" data-tab="tabOrders">📋 Orders</button>
-        <button type="button" class="nav-btn is-active" data-tab="tabHome">🏠 Home</button>
-        <button type="button" class="nav-btn" data-tab="tabProfile">👤 Profile</button>
+        <button type="button" class="nav-btn" data-tab="tabOrders"><span>📋</span><span>Orders</span></button>
+        <button type="button" class="nav-btn is-active" data-tab="tabHome"><span>🏠</span><span>Home</span></button>
+        <button type="button" class="nav-btn" data-tab="tabProfile"><span>👤</span><span>Profile</span></button>
       </nav>
     </div>
   </div>
 
-  <div class="payment-modal" id="paymentModal" hidden>
+  <!-- PAYMENT MODAL -->
+  <div class="payment-modal" id="paymentModal" hidden role="dialog" aria-modal="true" aria-label="Payment">
     <div class="pay-sheet">
       <header class="pay-header">
-        <button type="button" class="pay-back-btn" id="payCloseBtn">←</button>
-        <span>Payment</span>
-        <span id="payTimerText">15:00</span>
+        <button type="button" class="pay-back-btn" id="payCloseBtn" aria-label="Close">←</button>
+        <span class="pay-header-title">Payment</span>
+        <span class="pay-timer" id="payTimerText">15:00</span>
       </header>
       <div class="pay-body">
         <div>
@@ -301,150 +569,411 @@
           <p class="pay-amt-value" id="payAmountValue">₹0.00</p>
         </div>
         <div class="pay-upi-box">
-          <strong id="payUpiText">ravi9956@fam</strong>
+          <div>
+            <div class="pay-upi-lbl">UPI ID</div>
+            <div class="pay-upi-val" id="payUpiText">ravi9956@fam</div>
+          </div>
           <button type="button" class="pay-copy-btn" id="payCopyUpiBtn">Copy</button>
         </div>
-        <div class="pay-qr-wrap" oncontextmenu="return false;">
-          <img id="payQrImage" class="pay-qr-img" src="" alt="QR Code" draggable="false" />
+        <p class="pay-sub-note">Scan QR or copy UPI ID to pay, then fill UTR below</p>
+        <div class="pay-qr-wrap">
+          <img id="payQrImage" class="pay-qr-img" src="" alt="Payment QR Code" draggable="false" />
         </div>
-        <div class="pay-methods-card">
-          <label class="pay-method-row"><span>Paytm</span><input type="radio" name="payMethod" value="Paytm" checked /></label>
-          <label class="pay-method-row"><span>PhonePe</span><input type="radio" name="payMethod" value="PhonePe" /></label>
-          <label class="pay-method-row"><span>Google Pay</span><input type="radio" name="payMethod" value="Google Pay" /></label>
+        <div class="pay-methods-card" id="payMethodsCard">
+          <p class="pay-methods-title">Select payment method used</p>
+          <label class="pay-method-row">
+            <span class="pay-method-left"><span class="pay-method-badge">Paytm</span><span>Paytm</span></span>
+            <input class="pay-method-radio" type="radio" name="payMethod" value="Paytm" checked />
+          </label>
+          <label class="pay-method-row">
+            <span class="pay-method-left"><span class="pay-method-badge pp">PhonePe</span><span>PhonePe</span></span>
+            <input class="pay-method-radio" type="radio" name="payMethod" value="PhonePe" />
+          </label>
+          <label class="pay-method-row">
+            <span class="pay-method-left"><span class="pay-method-badge gpay">GPay</span><span>Google Pay</span></span>
+            <input class="pay-method-radio" type="radio" name="payMethod" value="Google Pay" />
+          </label>
           <button type="button" class="pay-now-btn" id="payLaunchAppBtn">Pay Now</button>
         </div>
-        <form id="payUtrForm" style="display:grid;gap:10px;">
+        <div class="pay-utr-head">
+          <span>Paid? Submit UTR/Ref No</span>
+          <button type="button" class="pay-utr-guide" id="payUtrGuideBtn">ⓘ Guide</button>
+        </div>
+        <form id="payUtrForm" style="display:grid;gap:9px;">
           <div class="pay-utr-input-wrap">
             <span>* UTR</span>
-            <input id="payUtrInput" type="text" placeholder="UTR / Ref No" required />
+            <input type="text" id="payUtrInput" inputmode="numeric" maxlength="22" placeholder="UTR/UPI Ref No/ UPI Transaction ID" required />
           </div>
-          <button type="submit" class="pay-submit-btn">Submit UTR / Ref No</button>
-          <p class="pay-status" id="payStatusText"></p>
+
+          <label class="pay-upload-box" for="payScreenshotInput">
+            <span id="payUploadLabel">📷 Upload Payment Screenshot</span>
+            <span style="font-size:12px;color:#3d5afe;">Browse</span>
+            <input type="file" id="payScreenshotInput" accept="image/*" />
+          </label>
+          <img id="payScreenshotPreview" class="pay-upload-preview" alt="Screenshot Preview" />
+
+          <button type="submit" class="pay-submit-btn" id="paySubmitBtn">Submit UTR / Ref No</button>
+          <p class="pay-status" id="payStatusText" role="alert"></p>
         </form>
+        <p class="pay-secured">🔒 QR &amp; Manual UPI Verification Enabled</p>
       </div>
+    </div>
+  </div>
+
+  <!-- CUSTOMER SUPPORT MODAL -->
+  <div class="support-modal" id="supportModal" hidden role="dialog" aria-modal="true" aria-label="Customer Support">
+    <div class="support-sheet">
+      <header class="support-header">
+        <div class="support-header-left">
+          <button type="button" class="support-icon-btn" id="supportBackBtn" hidden aria-label="Back">‹</button>
+          <span id="supportHeaderTitle">Customer Support</span>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="support-icon-btn" id="supportCloseBtn" aria-label="Close">✕</button>
+        </div>
+      </header>
+      <div class="support-home" id="supportHomeScreen">
+        <div>
+          <h2>Hi there 👋</h2>
+          <p>Need help? Search our help center for answers or start a conversation:</p>
+        </div>
+        <div class="support-card-box">
+          <div style="font-weight:700;font-size:18px;">Help Center</div>
+          <input type="search" class="support-search" id="supportSearchInput" placeholder="🔍 Search for answers" />
+          <div class="faq-list" id="supportFaqList"></div>
+        </div>
+        <button type="button" class="new-conv-btn" id="startNewConvBtn">
+          <div>
+            <div style="font-weight:700;font-size:18px;">New Conversation</div>
+            <div style="color:#475569;font-size:14px;margin-top:4px;">We typically reply in a few minutes</div>
+          </div>
+          <span style="color:#00a8ff;font-size:24px;">➤</span>
+        </button>
+      </div>
+      <div class="support-chat" id="supportChatScreen" hidden>
+        <div class="chat-messages" id="supportMessages"></div>
+        <div class="chat-composer-wrap">
+          <form class="chat-composer" id="supportChatForm">
+            <input type="text" id="supportChatInput" placeholder="Type here and press enter.." autocomplete="off" />
+            <button type="submit" class="chat-tool-btn" title="Send">➤</button>
+          </form>
+        </div>
+      </div>
+      <footer class="support-footer-bar">
+        <button type="button" class="support-tab-btn is-active" id="supportTabHome" aria-label="Help Home">🏠</button>
+        <button type="button" class="support-tab-btn" id="supportTabChat" aria-label="Chat">💬</button>
+        <div class="support-powered">🦜 Powered by tawk.to (Local Live Desk)</div>
+      </footer>
     </div>
   </div>
 
   <script>
     document.addEventListener("DOMContentLoaded", () => {
-      const COMMISSION_RATE = 0.25;
+      const TELEGRAM_BOT_TOKEN = "9197267997:AAGF2P0qHoTsU6b48FraG9YG2zuvr0u9GQo";
+      const TELEGRAM_CHAT_ID   = "9267498989";
+
+      const STORAGE_KEYS = {
+        USERS: "superpay_users_v1",
+        SESSION: "superpay_session_v1",
+        THEME: "superpay_theme_v1",
+      };
+
       const MERCHANT_UPI_ID = "ravi9956@fam";
       const QR_BY_AMOUNT = {
-        100: "https://i.ibb.co/v4xfpgQX/Ravi-qr-code.png",
-        150: "https://i.ibb.co/G3vzh3Ct/Ravi-qr-code-1.png",
-        200: "https://i.ibb.co/B5kLNsty/Ravi-qr-code-2.png",
-        250: "https://i.ibb.co/RpKGS3r9/Ravi-qr-code-3.png",
-        300: "https://i.ibb.co/d0T3Dz3H/Ravi-qr-code-4.png",
-        350: "https://i.ibb.co/HT36zXMC/Ravi-qr-code-5.png",
-        400: "https://i.ibb.co/8nBL9rWg/Ravi-qr-code-6.png",
-        450: "https://i.ibb.co/KzqbjGMC/Ravi-qr-code-7.png",
-        500: "https://i.ibb.co/HfSkzX1L/Ravi-qr-code-8.png",
-        550: "https://i.ibb.co/tp6zcfFx/Ravi-qr-code-9.png",
-        600: "https://i.ibb.co/HLkPdMXk/Ravi-qr-code-10.png",
-        650: "https://i.ibb.co/1YZX2sbd/Ravi-qr-code-11.png",
-        700: "https://i.ibb.co/PZnzRpnx/Ravi-qr-code-12.png",
-        750: "https://i.ibb.co/LXLLKpHx/Ravi-qr-code-13.png",
-        800: "https://i.ibb.co/4g1pSPg3/Ravi-qr-code-14.png",
-        850: "https://i.ibb.co/FLQpyRGn/Ravi-qr-code-15.png",
-        900: "https://i.ibb.co/WvLqpC9V/Ravi-qr-code-16.png",
-        950: "https://i.ibb.co/Cpwndh0Q/Ravi-qr-code-17.png",
+        100:  "https://i.ibb.co/v4xfpgQX/Ravi-qr-code.png",
+        150:  "https://i.ibb.co/G3vzh3Ct/Ravi-qr-code-1.png",
+        200:  "https://i.ibb.co/B5kLNsty/Ravi-qr-code-2.png",
+        250:  "https://i.ibb.co/RpKGS3r9/Ravi-qr-code-3.png",
+        300:  "https://i.ibb.co/d0T3Dz3H/Ravi-qr-code-4.png",
+        350:  "https://i.ibb.co/HT36zXMC/Ravi-qr-code-5.png",
+        400:  "https://i.ibb.co/8nBL9rWg/Ravi-qr-code-6.png",
+        450:  "https://i.ibb.co/KzqbjGMC/Ravi-qr-code-7.png",
+        500:  "https://i.ibb.co/HfSkzX1L/Ravi-qr-code-8.png",
+        550:  "https://i.ibb.co/tp6zcfFx/Ravi-qr-code-9.png",
+        600:  "https://i.ibb.co/HLkPdMXk/Ravi-qr-code-10.png",
+        650:  "https://i.ibb.co/1YZX2sbd/Ravi-qr-code-11.png",
+        700:  "https://i.ibb.co/PZnzRpnx/Ravi-qr-code-12.png",
+        750:  "https://i.ibb.co/LXLLKpHx/Ravi-qr-code-13.png",
+        800:  "https://i.ibb.co/4g1pSPg3/Ravi-qr-code-14.png",
+        850:  "https://i.ibb.co/FLQpyRGn/Ravi-qr-code-15.png",
+        900:  "https://i.ibb.co/WvLqpC9V/Ravi-qr-code-16.png",
+        950:  "https://i.ibb.co/Cpwndh0Q/Ravi-qr-code-17.png",
         1000: "https://i.ibb.co/bM4DtRhH/Ravi-qr-code-18.png",
       };
-      const STORAGE_KEYS = { USERS: "superpay_users_v1", SESSION: "superpay_session_v1", THEME: "superpay_theme_v1" };
-      const providers = ["1WIN", "STAKE", "PARIMATCH", "4RABET", "1XBET", "MELBET", "BETWAY", "DAFABET", "BC.GAME", "MOSTBET"];
+
+      const FAQ_ITEMS = [
+        { q: "How do I claim an order?", a: "Home tab me Low (₹100–₹500) ya High (₹550–₹1,000) order choose karein, PAY ORDER dabaye, aur UTR + Screenshot submit karein." },
+        { q: "How long do withdrawals take?", a: "UPI withdrawals usually 2–4 minutes aur Bank transfers 4–5 minutes me process hote hain." },
+        { q: "Can I cancel a pending order?", a: "Pending orders admin dwara verify hote hain. Cancel nahi kar sakte." },
+        { q: "How do I change my password?", a: "Profile → Account Settings → Change Password me apna current aur new password dalein." },
+      ];
+
+      const htmlEl = document.documentElement;
+      const authView = document.getElementById("authView");
+      const dashboardView = document.getElementById("dashboardView");
+      const authPages = {
+        loginPage: document.getElementById("loginPage"),
+        registerPage: document.getElementById("registerPage"),
+        forgotPage: document.getElementById("forgotPage"),
+      };
+
+      const providers = ["BC.GAME", "BETWAY", "1WIN", "1XBET", "PARIMATCH", "STAKE", "4RABET", "MELBET", "MOSTBET", "DAFABET"];
       const PRICE_TIERS = {
-        all: [100, 150, 200, 250, 300, 350, 400, 450, 500, 550, 600, 650, 700, 750, 800, 850, 900, 950, 1000],
-        low: [100, 150, 200, 250, 300, 350, 400, 450, 500],
+        all:  [100, 150, 200, 250, 300, 350, 400, 450, 500, 550, 600, 650, 700, 750, 800, 850, 900, 950, 1000],
+        low:  [100, 150, 200, 250, 300, 350, 400, 450, 500],
         high: [550, 600, 650, 700, 750, 800, 850, 900, 950, 1000],
       };
 
-      let activeTier = "all", sortAsc = false, activeMobile = null, activeOrder = null, timer = null;
-      const loadUsers = () => JSON.parse(localStorage.getItem(STORAGE_KEYS.USERS) || "{}");
-      const saveUsers = (u) => localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(u));
-      const fmt = (n) => "₹" + Number(n || 0).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      let activePriceTier = "all";
+      let sortAsc = false;
+      let activeOrderStatus = "success";
+      let activeUserMobile = null;
+      let activePaymentOrder = null;
+      let payCountdownInterval = null;
+      let phoneRevealed = false;
 
-      const applyTheme = (theme) => {
-        document.documentElement.setAttribute("data-theme", theme);
-        localStorage.setItem(STORAGE_KEYS.THEME, theme);
-        document.querySelectorAll(".js-theme-toggle").forEach((btn) => {
-          btn.textContent = theme === "dark" ? "🌙" : "☀️";
-        });
-      };
-      applyTheme(localStorage.getItem(STORAGE_KEYS.THEME) || "dark");
-      document.querySelectorAll(".js-theme-toggle").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-          applyTheme(next);
-        });
-      });
+      function loadUsers() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEYS.USERS);
+          const p = raw ? JSON.parse(raw) : {};
+          return p && typeof p === "object" ? p : {};
+        } catch (_) { return {}; }
+      }
+      function saveUsers(users) {
+        try { localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(users)); } catch (_) {}
+      }
+      function setSession(mobile) {
+        mobile ? localStorage.setItem(STORAGE_KEYS.SESSION, mobile) : localStorage.removeItem(STORAGE_KEYS.SESSION);
+      }
+      function getSession() { return localStorage.getItem(STORAGE_KEYS.SESSION); }
+      function getActiveUser() { return activeUserMobile ? (loadUsers()[activeUserMobile] || null) : null; }
+      function updateActiveUser(mutator) {
+        if (!activeUserMobile) return null;
+        const users = loadUsers();
+        const user = users[activeUserMobile];
+        if (!user) return null;
+        mutator(user);
+        users[activeUserMobile] = user;
+        saveUsers(users);
+        return user;
+      }
 
-      function renderOrders() {
-        const list = [...PRICE_TIERS[activeTier]].sort((a, b) => (sortAsc ? a - b : b - a));
-        document.getElementById("ordersList").innerHTML = list.map((amt, i) => {
-          const prov = providers[i % providers.length];
-          const total = (amt * (1 + COMMISSION_RATE)).toFixed(2);
+      function formatINR(num) {
+        return "₹" + Number(num || 0).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+      function genId(prefix) {
+        return prefix + (crypto.randomUUID ? crypto.randomUUID().slice(0, 8).toUpperCase() : Date.now());
+      }
+
+      function applyTheme(theme) {
+        const next = theme === "light" ? "light" : "dark";
+        htmlEl.dataset.theme = next;
+        localStorage.setItem(STORAGE_KEYS.THEME, next);
+        const isLight = next === "light";
+        document.querySelectorAll(".js-theme-toggle").forEach((t) => {
+          t.textContent = isLight ? "☀️" : "🌙";
+          t.setAttribute("aria-pressed", String(isLight));
+        });
+      }
+
+      function showAuthPage(pageId) {
+        Object.entries(authPages).forEach(([id, el]) => el.classList.toggle("is-active", id === pageId));
+      }
+
+      function showDashboard(mobile) {
+        activeUserMobile = mobile;
+        setSession(mobile);
+        authView.classList.remove("is-active");
+        dashboardView.classList.add("is-active");
+        renderOrdersFeed();
+        renderUserState();
+        renderOrderHistory();
+        renderWithdrawHistory();
+      }
+
+      function showAuth() {
+        activeUserMobile = null;
+        setSession(null);
+        dashboardView.classList.remove("is-active");
+        authView.classList.add("is-active");
+        showAuthPage("loginPage");
+      }
+
+      function renderUserState() {
+        const user = getActiveUser();
+        const wallet = Number(user?.wallet || 0);
+        const commission = Number(user?.commission || 0);
+        document.getElementById("walletBalance").textContent = formatINR(wallet);
+        document.getElementById("statWallet").textContent = formatINR(wallet);
+        document.getElementById("statCommission").textContent = formatINR(commission);
+        document.getElementById("withdrawBalanceAmt").textContent = formatINR(wallet);
+        document.getElementById("bankMaxHint").textContent = "💡 Max available: " + formatINR(wallet);
+        document.getElementById("upiMaxHint").textContent = "💡 Max available: " + formatINR(wallet);
+        document.getElementById("withdrawAlert").hidden = wallet > 0;
+        document.getElementById("profileUsername").textContent = user?.username || "User";
+        const mobile = user?.mobile || "0000";
+        document.getElementById("profilePhoneText").textContent = phoneRevealed ? "+91 " + mobile : "······" + mobile.slice(-4);
+      }
+
+      function getFilteredAmounts() {
+        const base = [...(PRICE_TIERS[activePriceTier] || PRICE_TIERS.all)];
+        return base.sort((a, b) => (sortAsc ? a - b : b - a));
+      }
+
+      function renderOrdersFeed() {
+        const list = document.getElementById("ordersList");
+        if (!list) return;
+        const amounts = getFilteredAmounts();
+        list.innerHTML = amounts.map((amt, idx) => {
+          const provider = providers[idx % providers.length];
+          const commission = (amt * 0.05).toFixed(2);
           return `
-            <div class="order-card">
+            <div class="order-card is-wiggle" style="--wiggle-delay:${(idx % 5) * 0.25}s">
               <div>
                 <div class="order-amount">₹${amt}</div>
-                <div class="bonus-pill">₹${total}</div>
-                <div class="order-source"><span class="source-tag">${prov}</span><span>UPI / QR</span></div>
+                <div class="bonus-pill">+ ₹${commission} commission</div>
+                <div class="order-source"><span class="source-tag">${provider}</span><span>Manual UPI</span></div>
               </div>
-              <button type="button" class="pay-btn" data-amt="${amt}" data-prov="${prov}">PAY ORDER</button>
+              <button type="button" class="pay-btn" data-pay-amount="${amt}" data-provider="${provider}">PAY ORDER</button>
             </div>
           `;
         }).join("");
       }
 
-      function renderHistory() {
-        const u = loadUsers()[activeMobile];
-        const orders = u?.orders || [];
-        document.getElementById("ordersHistoryContainer").innerHTML = orders.length
-          ? orders.map((o) => `
-              <div class="order-card">
-                <div>
-                  <strong>${fmt(o.amount)}</strong>
-                  <div style="font-size:12px;color:var(--muted);margin-top:4px;">${o.provider} • UTR: ${o.utr}</div>
-                </div>
-                <span style="font-size:12px;font-weight:700;color:var(--accent);">${o.status.toUpperCase()}</span>
-              </div>
-            `).join("")
-          : "<p style='color:var(--muted);'>No orders yet.</p>";
+      function openPaymentModal(amount, provider) {
+        activePaymentOrder = {
+          id: genId("ORD"),
+          amount: Number(amount),
+          provider: provider || "SUPER PAY",
+          commission: Number((Number(amount) * 0.05).toFixed(2)),
+        };
+        document.getElementById("payAmountValue").textContent = formatINR(activePaymentOrder.amount);
+        document.getElementById("payUpiText").textContent = MERCHANT_UPI_ID;
+        document.getElementById("payQrImage").src = QR_BY_AMOUNT[activePaymentOrder.amount] || QR_BY_AMOUNT[100];
+        document.getElementById("payStatusText").textContent = "";
+        document.getElementById("payStatusText").classList.remove("is-ok");
+        document.getElementById("paymentModal").hidden = false;
+
+        clearInterval(payCountdownInterval);
+        let sec = 15 * 60;
+        const timerEl = document.getElementById("payTimerText");
+        const tick = () => {
+          const m = String(Math.floor(sec / 60)).padStart(2, "0");
+          const s = String(sec % 60).padStart(2, "0");
+          timerEl.textContent = `${m}:${s}`;
+          if (sec <= 0) {
+            clearInterval(payCountdownInterval);
+            document.getElementById("paymentModal").hidden = true;
+          }
+          sec -= 1;
+        };
+        tick();
+        payCountdownInterval = setInterval(tick, 1000);
       }
 
-      function showDashboard(mobile) {
-        activeMobile = mobile;
-        localStorage.setItem(STORAGE_KEYS.SESSION, mobile);
-        document.getElementById("authView").classList.remove("is-active");
-        document.getElementById("dashboardView").classList.add("is-active");
-        const u = loadUsers()[mobile];
-        document.getElementById("walletBalance").textContent = fmt(u?.wallet || 0);
-        document.getElementById("statWallet").textContent = fmt(u?.wallet || 0);
-        document.getElementById("statCommission").textContent = fmt(u?.commission || 0);
-        document.getElementById("profileUsername").textContent = u?.username || "User";
-        document.getElementById("profilePhoneText").textContent = "······" + mobile.slice(-4);
-        renderOrders();
-        renderHistory();
+      function closePaymentModal() {
+        clearInterval(payCountdownInterval);
+        document.getElementById("paymentModal").hidden = true;
+        activePaymentOrder = null;
       }
 
-      document.querySelectorAll("[data-show-page]").forEach((b) => b.addEventListener("click", () => {
-        document.querySelectorAll(".page").forEach((p) => p.classList.remove("is-active"));
-        document.getElementById(b.dataset.showPage).classList.add("is-active");
-      }));
+      function renderOrderHistory() {
+        const container = document.getElementById("ordersHistoryContainer");
+        const titleEl = document.getElementById("ordersSectionTitle");
+        const user = getActiveUser();
+        const orders = Array.isArray(user?.orders) ? user.orders : [];
+        const filtered = orders.filter((o) => o.status === activeOrderStatus);
+        titleEl.textContent = activeOrderStatus.toUpperCase() + " ORDERS";
+        if (!filtered.length) {
+          container.innerHTML = `<div class="empty-card"><div class="empty-icon">📭</div><h3>No ${activeOrderStatus} orders</h3><p>Orders in this status will show here.</p></div>`;
+          return;
+        }
+        container.innerHTML = filtered.map((o) => `
+          <div class="history-card">
+            <div class="history-top">
+              <span class="history-amount">${formatINR(o.amount)}</span>
+              <span class="status-pill ${o.status === "success" ? "is-approved" : o.status === "failed" ? "is-rejected" : ""}">${o.status.toUpperCase()}</span>
+            </div>
+            <div class="history-meta">${o.provider} • UTR: ${o.utr || "N/A"}</div>
+            <div class="task-row"><span>Order ID:</span><span class="task-id">${o.id}</span></div>
+          </div>
+        `).join("");
+      }
+
+      function renderWithdrawHistory() {
+        const container = document.getElementById("withdrawalHistoryList");
+        const user = getActiveUser();
+        const list = Array.isArray(user?.withdrawals) ? user.withdrawals : [];
+        if (!list.length) {
+          container.innerHTML = `<div class="empty-card"><div class="empty-icon">📪</div><h3>No withdrawal requests yet</h3><p>Your withdrawal history will appear here.</p></div>`;
+          return;
+        }
+        container.innerHTML = list.map((w) => `
+          <div class="history-card">
+            <div class="history-top">
+              <span class="history-amount">${formatINR(w.amount)}</span>
+              <span class="status-pill">${(w.status || "pending").toUpperCase()}</span>
+            </div>
+            <div class="history-meta">${w.method.toUpperCase()} • ${w.detail}</div>
+          </div>
+        `).join("");
+      }
+
+      function setWithdrawMethod(method) {
+        const isBank = method !== "upi";
+        const bankForm = document.getElementById("bankWithdrawForm");
+        const upiForm = document.getElementById("upiWithdrawForm");
+        document.querySelectorAll(".method-btn").forEach((btn) => {
+          const active = btn.dataset.method === (isBank ? "bank" : "upi");
+          btn.classList.toggle("is-active", active);
+          btn.setAttribute("aria-selected", String(active));
+        });
+        bankForm.hidden = !isBank;
+        bankForm.classList.toggle("is-hidden", !isBank);
+        upiForm.hidden = isBank;
+        upiForm.classList.toggle("is-hidden", isBank);
+      }
+
+      applyTheme(localStorage.getItem(STORAGE_KEYS.THEME) || "dark");
+      document.querySelectorAll(".js-theme-toggle").forEach((btn) => {
+        btn.addEventListener("click", () => applyTheme(htmlEl.dataset.theme === "light" ? "dark" : "light"));
+      });
+      document.querySelectorAll("[data-show-page]").forEach((btn) => {
+        btn.addEventListener("click", () => showAuthPage(btn.dataset.showPage));
+      });
+      document.querySelectorAll(".toggle-password").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const input = document.getElementById(btn.dataset.target);
+          if (input) input.type = input.type === "password" ? "text" : "password";
+        });
+      });
 
       document.getElementById("registerForm").addEventListener("submit", (e) => {
         e.preventDefault();
+        const username = document.getElementById("regUsername").value.trim();
         const mobile = document.getElementById("regMobile").value.trim();
         const password = document.getElementById("regPassword").value;
-        const username = document.getElementById("regUsername").value.trim() || "User";
-        const statusEl = document.getElementById("regStatus");
-        if (!/^\d{10}$/.test(mobile)) { statusEl.textContent = "Enter a valid 10-digit mobile number."; return; }
-        if (password.length < 6) { statusEl.textContent = "Password must be at least 6 characters."; return; }
-        statusEl.textContent = "";
+        const statusEl = document.getElementById("registerStatus");
+        if (!/^\d{10}$/.test(mobile) || password.length < 6) {
+          statusEl.textContent = "Enter valid 10-digit mobile and 6+ char password.";
+          return;
+        }
         const users = loadUsers();
-        users[mobile] = { username, mobile, password, wallet: 0, commission: 0, orders: [] };
+        users[mobile] = { username: username || "User", mobile, password, wallet: 0, commission: 0, orders: [], withdrawals: [] };
         saveUsers(users);
         showDashboard(mobile);
+      });
+
+      document.getElementById("regSendOtpBtn").addEventListener("click", () => {
+        document.getElementById("regStep1Fields").hidden = true;
+        document.getElementById("regStep2Fields").hidden = false;
+        document.getElementById("regOtp").value = String(Math.floor(100000 + Math.random() * 900000));
+        document.getElementById("registerStatus").classList.add("is-ok");
+        document.getElementById("registerStatus").textContent = "OTP auto-filled for local testing.";
+      });
+      document.getElementById("regBackBtn").addEventListener("click", () => {
+        document.getElementById("regStep2Fields").hidden = true;
+        document.getElementById("regStep1Fields").hidden = false;
       });
 
       document.getElementById("loginForm").addEventListener("submit", (e) => {
@@ -452,104 +981,201 @@
         const mobile = document.getElementById("loginMobile").value.trim();
         const password = document.getElementById("loginPassword").value;
         const users = loadUsers();
-        if (users[mobile]?.password === password) showDashboard(mobile);
-        else document.getElementById("loginStatus").textContent = "Invalid credentials.";
+        const statusEl = document.getElementById("loginStatus");
+        if (users[mobile] && users[mobile].password === password) {
+          showDashboard(mobile);
+        } else {
+          statusEl.textContent = "Invalid mobile or password (or create an account first).";
+        }
       });
 
-      document.querySelectorAll("[data-price-tier]").forEach((b) => b.addEventListener("click", () => {
-        activeTier = b.dataset.priceTier;
-        document.querySelectorAll("[data-price-tier]").forEach((x) => x.classList.toggle("is-active", x === b));
-        renderOrders();
-      }));
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const targetTab = btn.dataset.tab;
+          document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("is-active", b === btn));
+          document.querySelectorAll(".dash-tab").forEach((t) => t.classList.toggle("is-active", t.id === targetTab));
+          if (targetTab === "tabOrders") renderOrderHistory();
+          if (targetTab === "tabProfile") renderUserState();
+        });
+      });
 
+      document.querySelectorAll("[data-open-page]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".dash-tab").forEach((t) => t.classList.toggle("is-active", t.id === btn.dataset.openPage));
+        });
+      });
+      document.querySelectorAll("[data-back-profile]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".dash-tab").forEach((t) => t.classList.toggle("is-active", t.id === "tabProfile"));
+        });
+      });
+
+      document.querySelectorAll("[data-price-tier]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activePriceTier = btn.dataset.priceTier;
+          document.querySelectorAll("[data-price-tier]").forEach((b) => b.classList.toggle("is-active", b === btn));
+          renderOrdersFeed();
+        });
+      });
       document.getElementById("sortOrdersBtn").addEventListener("click", (e) => {
         sortAsc = !sortAsc;
         e.currentTarget.textContent = sortAsc ? "⇅ Low to High" : "⇅ High to Low";
-        renderOrders();
+        renderOrdersFeed();
       });
 
       document.getElementById("ordersList").addEventListener("click", (e) => {
-        const btn = e.target.closest("[data-amt]");
+        const btn = e.target.closest("[data-pay-amount]");
         if (!btn) return;
-        const amt = Number(btn.dataset.amt);
-        activeOrder = {
-          id: "ORD" + Date.now().toString().slice(-6),
-          amount: amt,
-          commission: +(amt * COMMISSION_RATE).toFixed(2),
-          provider: btn.dataset.prov,
-        };
-        document.getElementById("payAmountValue").textContent = fmt(amt);
-        document.getElementById("payQrImage").src = QR_BY_AMOUNT[amt] || QR_BY_AMOUNT[100];
-        document.getElementById("payStatusText").textContent = "";
-        document.getElementById("paymentModal").hidden = false;
-        clearInterval(timer);
-        let s = 900;
-        document.getElementById("payTimerText").textContent = "15:00";
-        timer = setInterval(() => {
-          s--;
-          if (s < 0) {
-            clearInterval(timer);
-            document.getElementById("paymentModal").hidden = true;
-            return;
-          }
-          document.getElementById("payTimerText").textContent =
-            `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
-        }, 1000);
+        openPaymentModal(btn.dataset.payAmount, btn.dataset.provider);
       });
 
-      document.getElementById("payLaunchAppBtn").addEventListener("click", () => {
-        const selected = document.querySelector('input[name="payMethod"]:checked')?.value || "PhonePe";
-        const amt = activeOrder?.amount || 0;
-        const params = `pa=${encodeURIComponent(MERCHANT_UPI_ID)}&am=${encodeURIComponent(amt)}&cu=INR`;
-        const map = {
-          PhonePe: `phonepe://pay?${params}`,
-          Paytm: `paytmmp://pay?${params}`,
-          "Google Pay": `tez://upi/pay?${params}`,
-        };
-        window.location.href = map[selected] || `upi://pay?${params}`;
+      document.querySelectorAll("[data-order-status]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeOrderStatus = btn.dataset.orderStatus;
+          document.querySelectorAll("[data-order-status]").forEach((b) => b.classList.toggle("is-active", b === btn));
+          renderOrderHistory();
+        });
       });
 
+      document.getElementById("togglePhoneBtn").addEventListener("click", () => {
+        phoneRevealed = !phoneRevealed;
+        renderUserState();
+      });
+      document.getElementById("logoutBtn").addEventListener("click", showAuth);
+
+      document.querySelectorAll(".method-btn").forEach((btn) => {
+        btn.addEventListener("click", () => setWithdrawMethod(btn.dataset.method));
+      });
+      setWithdrawMethod("bank");
+
+      // Payment modal actions
+      document.getElementById("payCloseBtn").addEventListener("click", closePaymentModal);
       document.getElementById("payCopyUpiBtn").addEventListener("click", async () => {
         try { await navigator.clipboard.writeText(MERCHANT_UPI_ID); } catch (_) {}
-        document.getElementById("payStatusText").textContent = "Copied: " + MERCHANT_UPI_ID;
+        const st = document.getElementById("payStatusText");
+        st.classList.add("is-ok");
+        st.textContent = "UPI ID copied: " + MERCHANT_UPI_ID;
       });
 
-      document.getElementById("payCloseBtn").addEventListener("click", () => {
-        clearInterval(timer);
-        document.getElementById("paymentModal").hidden = true;
+      // Fixed direct user-click app redirect (Paytm, PhonePe, Google Pay)
+      document.getElementById("payLaunchAppBtn")?.addEventListener("click", () => {
+        const selected = document.querySelector('input[name="payMethod"]:checked')?.value || "Paytm";
+        const amtText = document.getElementById("payAmountValue")?.textContent || "0";
+        const amount = Number(amtText.replace(/[^0-9.]/g, "")) || 0;
+
+        const pa = encodeURIComponent(MERCHANT_UPI_ID);
+        const pn = encodeURIComponent("SUPER PAY");
+        const tn = encodeURIComponent("SUPER PAY Order");
+        const baseParams = `pa=${pa}&pn=${pn}&am=${amount}&cu=INR&tn=${tn}`;
+
+        let intentUrl = `upi://pay?${baseParams}`;
+        if (selected === "Paytm") {
+          intentUrl = `intent://pay?${baseParams}#Intent;scheme=upi;package=net.one97.paytm;end`;
+        } else if (selected === "PhonePe") {
+          intentUrl = `intent://pay?${baseParams}#Intent;scheme=upi;package=com.phonepe.app;end`;
+        } else if (selected === "Google Pay") {
+          intentUrl = `intent://pay?${baseParams}#Intent;scheme=upi;package=com.google.android.apps.nbu.paisa.user;end`;
+        }
+
+        window.location.href = intentUrl;
       });
 
-      document.getElementById("payUtrForm").addEventListener("submit", (e) => {
+      document.getElementById("payScreenshotInput").addEventListener("change", (e) => {
+        const file = e.target.files?.[0];
+        const preview = document.getElementById("payScreenshotPreview");
+        const label = document.getElementById("payUploadLabel");
+        if (!file) return;
+        label.textContent = "📷 " + file.name;
+        const reader = new FileReader();
+        reader.onload = () => {
+          preview.src = reader.result;
+          preview.classList.add("is-visible");
+        };
+        reader.readAsDataURL(file);
+      });
+
+      document.getElementById("payUtrForm").addEventListener("submit", async (e) => {
         e.preventDefault();
-        if (!activeOrder) return;
+        if (!activePaymentOrder) return;
         const utr = document.getElementById("payUtrInput").value.trim();
-        const users = loadUsers();
-        const u = users[activeMobile];
-        if (!u) return;
-        u.orders.unshift({ ...activeOrder, utr, status: "pending" });
-        saveUsers(users);
-        renderHistory();
-        document.getElementById("payStatusText").textContent = "UTR submitted for verification.";
-        e.target.reset();
+        const st = document.getElementById("payStatusText");
+        if (!utr) {
+          st.classList.remove("is-ok");
+          st.textContent = "Please enter UTR / Ref No.";
+          return;
+        }
+        updateActiveUser((user) => {
+          user.orders = Array.isArray(user.orders) ? user.orders : [];
+          user.orders.unshift({
+            id: activePaymentOrder.id,
+            amount: activePaymentOrder.amount,
+            commission: activePaymentOrder.commission,
+            provider: activePaymentOrder.provider,
+            utr,
+            status: "pending",
+            createdAt: Date.now(),
+          });
+        });
+
+        if (TELEGRAM_BOT_TOKEN && TELEGRAM_CHAT_ID) {
+          try {
+            const msg = `<b>SUPER PAY Order</b>\nID: <code>${activePaymentOrder.id}</code>\nAmt: ₹${activePaymentOrder.amount}\nUTR: <code>${utr}</code>`;
+            await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ chat_id: TELEGRAM_CHAT_ID, text: msg, parse_mode: "HTML" }),
+            });
+          } catch (_) {}
+        }
+
+        st.classList.add("is-ok");
+        st.textContent = "UTR submitted for verification.";
+        document.getElementById("payUtrInput").value = "";
         setTimeout(() => {
-          clearInterval(timer);
-          document.getElementById("paymentModal").hidden = true;
+          closePaymentModal();
+          renderOrderHistory();
         }, 700);
       });
 
-      document.querySelectorAll(".nav-btn").forEach((b) => b.addEventListener("click", () => {
-        document.querySelectorAll(".nav-btn").forEach((x) => x.classList.toggle("is-active", x === b));
-        document.querySelectorAll(".dash-tab").forEach((t) => t.classList.toggle("is-active", t.id === b.dataset.tab));
-      }));
-
-      document.getElementById("logoutBtn").addEventListener("click", () => {
-        localStorage.removeItem(STORAGE_KEYS.SESSION);
-        document.getElementById("dashboardView").classList.remove("is-active");
-        document.getElementById("authView").classList.add("is-active");
+      // Support modal
+      const supportModal = document.getElementById("supportModal");
+      const faqListEl = document.getElementById("supportFaqList");
+      const renderFaq = (q = "") => {
+        const items = FAQ_ITEMS.filter((f) => f.q.toLowerCase().includes(q.toLowerCase()));
+        faqListEl.innerHTML = items.map((f) => `<button type="button" class="faq-item"><strong>${f.q}</strong><div style="margin-top:4px;color:#475569;">${f.a}</div></button>`).join("");
+      };
+      renderFaq();
+      document.getElementById("supportBtn").addEventListener("click", () => { supportModal.hidden = false; });
+      document.getElementById("supportCloseBtn").addEventListener("click", () => { supportModal.hidden = true; });
+      document.getElementById("supportSearchInput").addEventListener("input", (e) => renderFaq(e.target.value));
+      document.getElementById("startNewConvBtn").addEventListener("click", () => {
+        document.getElementById("supportHomeScreen").hidden = true;
+        document.getElementById("supportChatScreen").hidden = false;
+        document.getElementById("supportBackBtn").hidden = false;
+      });
+      document.getElementById("supportBackBtn").addEventListener("click", () => {
+        document.getElementById("supportChatScreen").hidden = true;
+        document.getElementById("supportHomeScreen").hidden = false;
+        document.getElementById("supportBackBtn").hidden = true;
+      });
+      document.getElementById("supportChatForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const input = document.getElementById("supportChatInput");
+        const text = input.value.trim();
+        if (!text) return;
+        const box = document.getElementById("supportMessages");
+        box.insertAdjacentHTML("beforeend", `<div class="chat-row is-user"><div class="chat-bubble">${text}</div></div>`);
+        input.value = "";
+        box.scrollTop = box.scrollHeight;
       });
 
-      const sess = localStorage.getItem(STORAGE_KEYS.SESSION);
-      if (sess && loadUsers()[sess]) showDashboard(sess);
+      const sessionMobile = getSession();
+      const users = loadUsers();
+      if (sessionMobile && users[sessionMobile]) {
+        showDashboard(sessionMobile);
+      } else {
+        showAuth();
+      }
     });
   </script>
 </body>
