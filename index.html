@@ -255,14 +255,15 @@
     .pay-back-btn { border: 0; background: rgba(255,255,255,0.18); color: #fff; width: 34px; height: 34px; border-radius: 10px; font-size: 18px; cursor: pointer; }
     .pay-header-title { font-size: 18px; font-weight: 700; }
     .pay-timer { font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; }
-    .pay-body { padding: 12px 16px 22px; background: #ffffff; flex: 1; display: grid; gap: 10px; align-content: start; }
+    .pay-body { padding: 12px 16px 22px; background: #ffffff; flex: 1; display: grid; gap: 9px; align-content: start; }
     .pay-amt-label { text-align: center; color: #64748b; font-size: 13px; margin: 0; }
     .pay-amt-value { text-align: center; color: #2440d8; font-size: 32px; font-weight: 800; margin: 0; }
     .pay-upi-box { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; border-radius: 12px; background: #f8fafc; border: 1px solid #e2e8f0; }
     .pay-upi-lbl { font-size: 11px; color: #64748b; text-transform: uppercase; font-weight: 700; }
     .pay-upi-val { font-size: 15px; font-weight: 700; color: #0f172a; word-break: break-all; }
     .pay-copy-btn { border: 0; border-radius: 8px; background: #3d5afe; color: #fff; padding: 7px 16px; font-size: 13px; font-weight: 700; cursor: pointer; }
-    .pay-qr-wrap { display: grid; place-items: center; padding: 4px 0; }
+    .pay-sub-note { text-align: center; font-size: 13.5px; font-weight: 600; color: #334155; margin: 0; }
+    .pay-qr-wrap { display: grid; place-items: center; padding: 2px 0; }
     .pay-qr-img { width: 204px; height: 204px; object-fit: contain; border: 1px solid #e2e8f0; border-radius: 14px; padding: 6px; background: #fff; user-select: none; -webkit-user-drag: none; pointer-events: none; }
     .pay-methods-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 11px 12px; display: grid; gap: 8px; }
     .pay-methods-title { font-size: 14.5px; font-weight: 700; color: #0f172a; margin: 0; }
@@ -421,7 +422,7 @@
             </div>
             <div class="live-banner">
               <div>
-                <h2>🔥 Live Orders</h2>
+                <h2>🔥 Live Orders (18 Slots)</h2>
                 <p id="tierBannerSub">₹100–₹1,000 orders (₹50 steps) • Claim fast before they sell out</p>
               </div>
               <span style="font-size:28px;">⚡</span>
@@ -574,6 +575,7 @@
           </div>
           <button type="button" class="pay-copy-btn" id="payCopyUpiBtn">Copy</button>
         </div>
+        <p class="pay-sub-note">Scan QR or copy UPI ID to pay, then fill UTR below</p>
         <div class="pay-qr-wrap">
           <img id="payQrImage" class="pay-qr-img" src="" alt="Payment QR Code" draggable="false" />
         </div>
@@ -932,48 +934,6 @@
         upiForm.classList.toggle("is-hidden", isBank);
       }
 
-      function submitWithdrawal({ method, amount, detail, statusEl, form }) {
-        const user = getActiveUser();
-        const wallet = Number(user?.wallet || 0);
-        statusEl.classList.remove("is-ok");
-        if (!Number.isFinite(amount) || amount <= 0) {
-          statusEl.textContent = "Please enter a valid withdrawal amount.";
-          return;
-        }
-        if (amount > wallet) {
-          statusEl.textContent = "Insufficient balance.";
-          return;
-        }
-        const entry = {
-          id: genId("WDR"),
-          method,
-          amount,
-          detail,
-          status: "pending",
-          createdAt: Date.now(),
-        };
-        updateActiveUser((u) => {
-          u.wallet = Number((Number(u.wallet || 0) - amount).toFixed(2));
-          u.withdrawals = Array.isArray(u.withdrawals) ? u.withdrawals : [];
-          u.withdrawals.unshift(entry);
-          u.orders = Array.isArray(u.orders) ? u.orders : [];
-          u.orders.unshift({
-            id: entry.id,
-            amount,
-            provider: method === "bank" ? "BANK TRANSFER" : "UPI PAYOUT",
-            utr: detail,
-            status: "withdraw",
-            createdAt: entry.createdAt,
-          });
-        });
-        form.reset();
-        renderUserState();
-        renderWithdrawHistory();
-        renderOrderHistory();
-        statusEl.classList.add("is-ok");
-        statusEl.textContent = "Withdrawal request submitted.";
-      }
-
       applyTheme(localStorage.getItem(STORAGE_KEYS.THEME) || "dark");
       document.querySelectorAll(".js-theme-toggle").forEach((btn) => {
         btn.addEventListener("click", () => applyTheme(htmlEl.dataset.theme === "light" ? "dark" : "light"));
@@ -1026,48 +986,6 @@
           showDashboard(mobile);
         } else {
           statusEl.textContent = "Invalid mobile or password (or create an account first).";
-        }
-      });
-
-      document.getElementById("fpSendOtpBtn").addEventListener("click", () => {
-        const mobile = document.getElementById("fpMobile").value.trim();
-        const statusEl = document.getElementById("forgotStatus");
-        if (!loadUsers()[mobile]) {
-          statusEl.classList.remove("is-ok");
-          statusEl.textContent = "Mobile number not registered.";
-          return;
-        }
-        document.getElementById("fpStep1Fields").hidden = true;
-        document.getElementById("fpStep2Fields").hidden = false;
-        document.getElementById("fpOtp").value = String(Math.floor(100000 + Math.random() * 900000));
-        statusEl.classList.add("is-ok");
-        statusEl.textContent = "OTP auto-filled for local testing.";
-      });
-
-      document.getElementById("fpVerifyOtpBtn").addEventListener("click", () => {
-        document.getElementById("fpStep2Fields").hidden = true;
-        document.getElementById("fpStep3Fields").hidden = false;
-        document.getElementById("forgotStatus").textContent = "";
-      });
-
-      document.getElementById("forgotForm").addEventListener("submit", (e) => {
-        e.preventDefault();
-        const mobile = document.getElementById("fpMobile").value.trim();
-        const p1 = document.getElementById("fpNewPassword").value;
-        const p2 = document.getElementById("fpConfirmPassword").value;
-        const statusEl = document.getElementById("forgotStatus");
-        if (p1.length < 6 || p1 !== p2) {
-          statusEl.classList.remove("is-ok");
-          statusEl.textContent = "Passwords must match and be at least 6 characters.";
-          return;
-        }
-        const users = loadUsers();
-        if (users[mobile]) {
-          users[mobile].password = p1;
-          saveUsers(users);
-          document.getElementById("fpSuccessBanner").hidden = false;
-          document.getElementById("fpStep3Fields").hidden = true;
-          statusEl.textContent = "";
         }
       });
 
@@ -1129,68 +1047,6 @@
         btn.addEventListener("click", () => setWithdrawMethod(btn.dataset.method));
       });
       setWithdrawMethod("bank");
-
-      document.getElementById("bankWithdrawForm").addEventListener("submit", (e) => {
-        e.preventDefault();
-        const holder = document.getElementById("bankHolder").value.trim();
-        const bank = document.getElementById("bankName").value.trim();
-        const account = document.getElementById("bankAccount").value.trim();
-        const ifsc = document.getElementById("bankIfsc").value.trim().toUpperCase();
-        const amount = Number(document.getElementById("bankAmount").value);
-        const statusEl = document.getElementById("withdrawStatus");
-        if (!holder || !bank || !account || !ifsc) {
-          statusEl.classList.remove("is-ok");
-          statusEl.textContent = "Please fill all bank transfer details.";
-          return;
-        }
-        submitWithdrawal({
-          method: "bank",
-          amount,
-          detail: `${holder} • ${bank} (${ifsc})`,
-          statusEl,
-          form: e.currentTarget,
-        });
-      });
-
-      document.getElementById("upiWithdrawForm").addEventListener("submit", (e) => {
-        e.preventDefault();
-        const upiId = document.getElementById("upiId").value.trim();
-        const amount = Number(document.getElementById("upiAmount").value);
-        const statusEl = document.getElementById("upiStatus");
-        if (!upiId) {
-          statusEl.classList.remove("is-ok");
-          statusEl.textContent = "Please enter your UPI ID.";
-          return;
-        }
-        submitWithdrawal({
-          method: "upi",
-          amount,
-          detail: upiId,
-          statusEl,
-          form: e.currentTarget,
-        });
-      });
-
-      document.getElementById("changePassForm").addEventListener("submit", (e) => {
-        e.preventDefault();
-        const currentPass = document.getElementById("currentPass").value;
-        const newPass = document.getElementById("newPass").value;
-        const statusEl = document.getElementById("changePassStatus");
-        const user = getActiveUser();
-        statusEl.classList.remove("is-ok");
-        if (!user || user.password !== currentPass) {
-          statusEl.textContent = "Current password is incorrect.";
-          return;
-        }
-        if (newPass.length < 6) {
-          statusEl.textContent = "New password must be at least 6 characters.";
-          return;
-        }
-        updateActiveUser((u) => { u.password = newPass; });
-        e.currentTarget.reset();
-        statusEl.classList.add("is-ok");
-        statusEl.textContent = "Password updated successfully.";
-      });
 
       // Payment modal actions
       document.getElementById("payCloseBtn").addEventListener("click", closePaymentModal);
