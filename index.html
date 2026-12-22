@@ -932,48 +932,6 @@
         upiForm.classList.toggle("is-hidden", isBank);
       }
 
-      function submitWithdrawal({ method, amount, detail, statusEl, form }) {
-        const user = getActiveUser();
-        const wallet = Number(user?.wallet || 0);
-        statusEl.classList.remove("is-ok");
-        if (!Number.isFinite(amount) || amount <= 0) {
-          statusEl.textContent = "Please enter a valid withdrawal amount.";
-          return;
-        }
-        if (amount > wallet) {
-          statusEl.textContent = "Insufficient balance.";
-          return;
-        }
-        const entry = {
-          id: genId("WDR"),
-          method,
-          amount,
-          detail,
-          status: "pending",
-          createdAt: Date.now(),
-        };
-        updateActiveUser((u) => {
-          u.wallet = Number((Number(u.wallet || 0) - amount).toFixed(2));
-          u.withdrawals = Array.isArray(u.withdrawals) ? u.withdrawals : [];
-          u.withdrawals.unshift(entry);
-          u.orders = Array.isArray(u.orders) ? u.orders : [];
-          u.orders.unshift({
-            id: entry.id,
-            amount,
-            provider: method === "bank" ? "BANK TRANSFER" : "UPI PAYOUT",
-            utr: detail,
-            status: "withdraw",
-            createdAt: entry.createdAt,
-          });
-        });
-        form.reset();
-        renderUserState();
-        renderWithdrawHistory();
-        renderOrderHistory();
-        statusEl.classList.add("is-ok");
-        statusEl.textContent = "Withdrawal request submitted.";
-      }
-
       applyTheme(localStorage.getItem(STORAGE_KEYS.THEME) || "dark");
       document.querySelectorAll(".js-theme-toggle").forEach((btn) => {
         btn.addEventListener("click", () => applyTheme(htmlEl.dataset.theme === "light" ? "dark" : "light"));
@@ -1087,68 +1045,6 @@
         btn.addEventListener("click", () => setWithdrawMethod(btn.dataset.method));
       });
       setWithdrawMethod("bank");
-
-      document.getElementById("bankWithdrawForm").addEventListener("submit", (e) => {
-        e.preventDefault();
-        const holder = document.getElementById("bankHolder").value.trim();
-        const bank = document.getElementById("bankName").value.trim();
-        const account = document.getElementById("bankAccount").value.trim();
-        const ifsc = document.getElementById("bankIfsc").value.trim().toUpperCase();
-        const amount = Number(document.getElementById("bankAmount").value);
-        const statusEl = document.getElementById("withdrawStatus");
-        if (!holder || !bank || !account || !ifsc) {
-          statusEl.classList.remove("is-ok");
-          statusEl.textContent = "Please fill all bank transfer details.";
-          return;
-        }
-        submitWithdrawal({
-          method: "bank",
-          amount,
-          detail: `${holder} • ${bank} (${ifsc})`,
-          statusEl,
-          form: e.currentTarget,
-        });
-      });
-
-      document.getElementById("upiWithdrawForm").addEventListener("submit", (e) => {
-        e.preventDefault();
-        const upiId = document.getElementById("upiId").value.trim();
-        const amount = Number(document.getElementById("upiAmount").value);
-        const statusEl = document.getElementById("upiStatus");
-        if (!upiId) {
-          statusEl.classList.remove("is-ok");
-          statusEl.textContent = "Please enter your UPI ID.";
-          return;
-        }
-        submitWithdrawal({
-          method: "upi",
-          amount,
-          detail: upiId,
-          statusEl,
-          form: e.currentTarget,
-        });
-      });
-
-      document.getElementById("changePassForm").addEventListener("submit", (e) => {
-        e.preventDefault();
-        const currentPass = document.getElementById("currentPass").value;
-        const newPass = document.getElementById("newPass").value;
-        const statusEl = document.getElementById("changePassStatus");
-        const user = getActiveUser();
-        statusEl.classList.remove("is-ok");
-        if (!user || user.password !== currentPass) {
-          statusEl.textContent = "Current password is incorrect.";
-          return;
-        }
-        if (newPass.length < 6) {
-          statusEl.textContent = "New password must be at least 6 characters.";
-          return;
-        }
-        updateActiveUser((u) => { u.password = newPass; });
-        e.currentTarget.reset();
-        statusEl.classList.add("is-ok");
-        statusEl.textContent = "Password updated successfully.";
-      });
 
       // Payment modal actions
       document.getElementById("payCloseBtn").addEventListener("click", closePaymentModal);
