@@ -255,15 +255,14 @@
     .pay-back-btn { border: 0; background: rgba(255,255,255,0.18); color: #fff; width: 34px; height: 34px; border-radius: 10px; font-size: 18px; cursor: pointer; }
     .pay-header-title { font-size: 18px; font-weight: 700; }
     .pay-timer { font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; }
-    .pay-body { padding: 12px 16px 22px; background: #ffffff; flex: 1; display: grid; gap: 9px; align-content: start; }
+    .pay-body { padding: 12px 16px 22px; background: #ffffff; flex: 1; display: grid; gap: 10px; align-content: start; }
     .pay-amt-label { text-align: center; color: #64748b; font-size: 13px; margin: 0; }
     .pay-amt-value { text-align: center; color: #2440d8; font-size: 32px; font-weight: 800; margin: 0; }
     .pay-upi-box { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; border-radius: 12px; background: #f8fafc; border: 1px solid #e2e8f0; }
     .pay-upi-lbl { font-size: 11px; color: #64748b; text-transform: uppercase; font-weight: 700; }
     .pay-upi-val { font-size: 15px; font-weight: 700; color: #0f172a; word-break: break-all; }
     .pay-copy-btn { border: 0; border-radius: 8px; background: #3d5afe; color: #fff; padding: 7px 16px; font-size: 13px; font-weight: 700; cursor: pointer; }
-    .pay-sub-note { text-align: center; font-size: 13.5px; font-weight: 600; color: #334155; margin: 0; }
-    .pay-qr-wrap { display: grid; place-items: center; padding: 2px 0; }
+    .pay-qr-wrap { display: grid; place-items: center; padding: 4px 0; }
     .pay-qr-img { width: 204px; height: 204px; object-fit: contain; border: 1px solid #e2e8f0; border-radius: 14px; padding: 6px; background: #fff; user-select: none; -webkit-user-drag: none; pointer-events: none; }
     .pay-methods-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 11px 12px; display: grid; gap: 8px; }
     .pay-methods-title { font-size: 14.5px; font-weight: 700; color: #0f172a; margin: 0; }
@@ -422,7 +421,7 @@
             </div>
             <div class="live-banner">
               <div>
-                <h2>🔥 Live Orders (18 Slots)</h2>
+                <h2>🔥 Live Orders</h2>
                 <p id="tierBannerSub">₹100–₹1,000 orders (₹50 steps) • Claim fast before they sell out</p>
               </div>
               <span style="font-size:28px;">⚡</span>
@@ -575,7 +574,6 @@
           </div>
           <button type="button" class="pay-copy-btn" id="payCopyUpiBtn">Copy</button>
         </div>
-        <p class="pay-sub-note">Scan QR or copy UPI ID to pay, then fill UTR below</p>
         <div class="pay-qr-wrap">
           <img id="payQrImage" class="pay-qr-img" src="" alt="Payment QR Code" draggable="false" />
         </div>
